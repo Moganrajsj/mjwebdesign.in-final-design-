@@ -10,5 +10,18 @@
     "api/chat.js": {
       "maxDuration": 15
     }
-  }
+  },
+  "redirects": [
+    {
+      "source": "/mj-insights/:path*",
+      "destination": "/insights/:path*",
+      "permanent": true
+    }
+  ],
+  "rewrites": [
+    {
+      "source": "/insights/:path*",
+      "destination": "/mj-insights/:path*"
+    }
+  ]
 }
