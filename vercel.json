@@ -20,6 +20,14 @@
   ],
   "rewrites": [
     {
+      "source": "/insights",
+      "destination": "/mj-insights/index.html"
+    },
+    {
+      "source": "/insights/",
+      "destination": "/mj-insights/index.html"
+    },
+    {
       "source": "/insights/:path*",
       "destination": "/mj-insights/:path*"
     }
