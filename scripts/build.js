@@ -45,7 +45,7 @@ for (const slug of requiredLocationPages) {
   }
 }
 
-const requiredServicePages = ["website-design", "ecommerce", "brand-identity", "creative-design", "brand-films", "seo-digital-marketing"];
+const requiredServicePages = ["website-design", "ecommerce", "business-software-automation", "brand-identity", "creative-design", "brand-films", "seo-digital-marketing"];
 for (const slug of requiredServicePages) {
   const page = path.join(publicDir, "services", slug, "index.html");
   if (!fs.existsSync(page)) {
