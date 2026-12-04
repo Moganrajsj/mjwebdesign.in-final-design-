@@ -503,7 +503,7 @@ body::after{
   <header class="hero">
     <div class="wrap">
       <h1 aria-label="More than just design.">More than just <em>design.</em></h1>
-      <p class="sub"></p>
+      <p class="sub">Website design, software development and digital marketing for businesses in Dharmapuri and across Tamil Nadu.</p>
       <div class="cta">
         <a class="btn blue" href="#work">Our work</a>
         <a class="btn" href="#contact">Let’s talk</a>
@@ -964,7 +964,7 @@ body::after{
       <button class="mj-preview-back" id="mj-preview-close" type="button"><span aria-hidden="true">←</span> Back to MJ Web Designs</button>
       <span class="mj-preview-hint">Swipe down to close</span>
     </div>
-    <iframe class="mj-preview-frame" id="mj-preview-frame" title="Sai Saravana Turf website preview" src="/in-development/previews/sai-saravana-turf/" loading="eager" allow="fullscreen"></iframe>
+    <iframe class="mj-preview-frame" id="mj-preview-frame" title="Sai Saravana Turf website preview" data-src="/in-development/previews/sai-saravana-turf/" loading="lazy" allow="fullscreen"></iframe>
   </section>
 
   <div class="base">
@@ -1012,6 +1012,7 @@ body::after{
         note.textContent = 'Thanks'
           + (payload.name ? ' ' + payload.name.split(' ')[0] : '')
           + '! Your enquiry has been sent — we’ll reply within one working day.';
+        window.dataLayer = window.dataLayer || []; window.dataLayer.push({event:"generate_lead",lead_source:"enquiry_form"});
         form.reset();
       })
       .catch(function () {
@@ -1284,6 +1285,8 @@ document.querySelectorAll('.shot').forEach(function (shot) {
   var reduced=window.matchMedia&&window.matchMedia('(prefers-reduced-motion: reduce)').matches;
   function openPreview(){
     if(!overlay.hidden||closing)return;
+    var frame=document.getElementById("mj-preview-frame");
+    if(frame && !frame.hasAttribute("src")) frame.src=frame.dataset.src;
     overlay.hidden=false;
     document.body.classList.add('mj-preview-open');
     overlay.classList.add('is-entering');
