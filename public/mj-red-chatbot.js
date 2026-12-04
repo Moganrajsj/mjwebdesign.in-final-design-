@@ -1,5 +1,14 @@
 (function () {
   'use strict';
+  document.addEventListener('click', function(event) {
+    var a = event.target.closest && event.target.closest('a[href]');
+    if (!a) return;
+    var href = a.getAttribute('href') || '';
+    var channel = href.indexOf('tel:') === 0 ? 'phone' : href.indexOf('mailto:') === 0 ? 'email' : /^https:\/\/wa\.me\//.test(href) ? 'whatsapp' : '';
+    if (!channel) return;
+    window.dataLayer = window.dataLayer || [];
+    window.dataLayer.push({event:'contact_click',contact_channel:channel,contact_source:a.closest('#mjw') ? 'red_chatbot' : 'website'});
+  });
   if (!document.body) return;
 
   /* Original chatbot HTML is included directly in each page. */
@@ -16,7 +25,7 @@
   var form = root.querySelector('.mjw-form');
   var input = form.querySelector('input');
   var stEl = root.querySelector('.mjw-st');
-  var history = [], flow = null, lead = {};
+  var history = [], flow = null, lead = {}, busy = false;
   var LABELS = { idle: 'Ready', thinking: 'Thinking', replying: 'Here you go' };
   var CHIPS = ['Get a quote', 'Website design', 'Online store', 'Logo and branding', 'Contact'];
 
@@ -36,8 +45,8 @@
     { k: ['logo', 'brand', 'identity', 'design'], a: 'We create your logo, colors and fonts so your website, social posts and print pieces all match.' },
     { k: ['video', 'film', 'reel'], a: 'We make short brand films and product videos that show your story and your people.' },
     { k: ['marketing', 'seo', 'google', 'ads', 'social'], a: 'We help customers find you with SEO, social media and campaigns.' },
-    { k: ['website', 'web site', 'site', 'web'], a: 'We design fast websites that work well on phones and are easy for visitors to use. Most business websites take a few weeks.' },
-    { k: ['how long', 'time', 'days', 'weeks', 'deliver'], a: 'Most business websites take a few weeks, depending on the size of the site and how quickly we receive your content.' },
+    { k: ['website', 'web site', 'site', 'web'], a: 'We design fast websites that work well on phones and are easy for visitors to use.' },
+    { k: ['how long', 'time', 'days', 'weeks', 'deliver'], a: 'Delivery depends on the scope and content. Please ask for a project-specific estimate.' },
     { k: ['where', 'location', 'dharmapuri', 'tamil', 'city'], a: 'We work with businesses in Dharmapuri and across Tamil Nadu.' },
     { k: ['contact', 'call', 'phone', 'number', 'whatsapp', 'email', 'mail'], a: 'Phone and WhatsApp: +91 98431 76704. Email: info@mjwebdesign.in.', link: [WA, 'Chat on WhatsApp'] }
   ];
@@ -65,7 +74,7 @@
       return response.json();
     })
     .then(function (data) { return { a: data.reply || FALLBACK.a }; })
-    .catch(function () { return FALLBACK; });
+    .catch(function () { return localReply(text); });
   }
 
   function add(text, who, link) {
@@ -111,7 +120,7 @@
       flow = 'phone';
       botSay('Nice to meet you, ' + text + '. What’s your phone number?', null, false);
     } else if (flow === 'phone') {
-      if (text.replace(/\D/g, '').length < 10) {
+      if (!/^(?:91)?[6-9]\d{9}$/.test(text.replace(/\D/g, ''))) {
         botSay('That doesn’t look like a full phone number. Please type a 10-digit number.', null, false);
         return;
       }
@@ -128,14 +137,14 @@
 
   function send(text) {
     text = (text || '').trim();
-    if (!text) return;
+    if (!text || busy) return;
     chipsBox.innerHTML = '';
     add(text, 'me');
     if (flow) {
       flowStep(text);
       return;
     }
-    if (/get a quote|need a quote|want a quote/i.test(text)) {
+    if (/get a quote|need a quote|want a quote|quotation|கொட்டேஷன்|விலை விவரம்/i.test(text)) {
       history = [];
       flow = 'name';
       lead = {};
@@ -143,7 +152,9 @@
       return;
     }
     history.push({ role: 'user', content: text });
-    getReply(text).then(function (reply) { botSay(reply.a, reply.link); });
+    history = history.slice(-10);
+    busy = true; form.querySelector('button').disabled = true;
+    getReply(text).then(function (reply) { return botSay(reply.a, reply.link); }).finally(function () { busy = false; form.querySelector('button').disabled = false; });
   }
 
   function addChips() {
@@ -193,6 +204,7 @@
   });
   form.addEventListener('submit', function (event) {
     event.preventDefault();
+    if (busy) return;
     send(input.value);
     input.value = '';
   });
