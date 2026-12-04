@@ -6,5 +6,6 @@
   function start(){if(document.hidden){document.addEventListener('visibilitychange',function onVisible(){if(!document.hidden){document.removeEventListener('visibilitychange',onVisible);start();}});return;}
     import('/mj-three-snow.js').catch(function(){/* Decorative effect: leave original theme intact. */});
   }
-  if(document.readyState==='complete')start();else window.addEventListener('load',start,{once:true});
+  function idleStart(){if('requestIdleCallback' in window)window.requestIdleCallback(start,{timeout:2500});else window.setTimeout(start,1000);}
+  if(document.readyState==='complete')idleStart();else window.addEventListener('load',idleStart,{once:true});
 })();
