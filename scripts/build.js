@@ -179,6 +179,19 @@ function collectHtml(directory, collected) {
 }
 const htmlPages = [];
 collectHtml(publicDir, htmlPages);
+/* Initialize GTM before its async script; preserve the configured container and events. */
+let normalizedGtm = 0;
+for (const page of htmlPages) {
+  const html = fs.readFileSync(page, "utf8");
+  const legacy = /<script\s+async\s+src="https:\/\/www\.googletagmanager\.com\/gtm\.js\?id=(GTM-[A-Z0-9]+)"\s*><\/script>\s*<script>\s*window\.dataLayer\s*=\s*window\.dataLayer\s*\|\|\s*\[\];\s*function\s+gtag\(\)\s*\{\s*dataLayer\.push\(arguments\);?\s*\}\s*gtag\(['"]js['"],\s*new Date\(\)\);?\s*<\/script>/g;
+  const updated = html.replace(legacy, (_, id) => '<script>\n  window.dataLayer = window.dataLayer || [];\n  window.dataLayer.push({\"gtm.start\": Date.now(), event: \"gtm.js\"});\n  function gtag(){dataLayer.push(arguments);}\n</script>\n<script async src="https://www.googletagmanager.com/gtm.js?id=' + id + '"></script>');
+  if (updated !== html) {
+    fs.writeFileSync(page, updated);
+    normalizedGtm++;
+  }
+}
+console.log("Legacy GTM initializations normalized:", normalizedGtm);
+
 for (const page of htmlPages) {
   const html = fs.readFileSync(page, "utf8");
   const relativePage = path.relative(publicDir, page);
@@ -216,6 +229,8 @@ const sitemapPath = path.join(publicDir, "sitemap.xml");
 const previous = fs.readFileSync(sitemapPath, "utf8");
 const dates = new Map([...previous.matchAll(/<url>\s*<loc>([^<]+)<\/loc>\s*<lastmod>([^<]+)<\/lastmod>\s*<\/url>/g)].map(m=>[m[1],m[2]]));
 const urls = new Set();
+const titles = new Map();
+const seoWarnings = [];
 for (const page of htmlPages) {
   const html = fs.readFileSync(page,"utf8");
   if (/<meta\b(?=[^>]*name=["']robots["'])(?=[^>]*content=["'][^"']*noindex)[^>]*>/i.test(html)) continue;
@@ -225,7 +240,25 @@ for (const page of htmlPages) {
   const expected = "https://www.mjwebdesign.in/" + relative;
   if (matches[0][1] !== expected || urls.has(expected)) throw new Error("Incorrect or duplicate canonical: " + page);
   urls.add(expected);
+  const head = html.split(/<\/head>/i)[0];
+  const title = (head.match(/<title>([\s\S]*?)<\/title>/i)||[])[1]?.trim();
+  if (!title) seoWarnings.push("Missing title: " + page);
+  else if (titles.has(title)) seoWarnings.push("Duplicate title: " + page + " and " + titles.get(title));
+  else titles.set(title,page);
+  if (head.includes("gtm.js?id=") && !head.includes("gtm.start")) seoWarnings.push("Review GTM initialization: " + page);
+  for (const match of head.matchAll(/<script\b[^>]*type=["']application\/ld\+json["'][^>]*>([\s\S]*?)<\/script>/gi)) {
+    try { JSON.parse(match[1]); } catch { seoWarnings.push("Invalid JSON-LD: " + page); }
+  }
+  for (const match of html.matchAll(/<a\b[^>]*href=["'](\/[^/"'][^"']*|\/)["']/gi)) {
+    const href = match[1].split(/[?#]/)[0].replace(/^\/insights(?=\/|$)/,"/mj-insights");
+    const target = path.join(publicDir,href);
+    if (!fs.existsSync(target) && !fs.existsSync(path.join(target,"index.html"))) seoWarnings.push("Broken internal link: " + page + " -> " + match[1]);
+  }
+
 }
 const xml = '<?xml version="1.0" encoding="UTF-8"?>\n<urlset xmlns="http://www.sitemaps.org/schemas/sitemap/0.9">\n' + [...urls].sort().map(u=>"  <url><loc>"+u+"</loc>"+(dates.has(u)?"<lastmod>"+dates.get(u)+"</lastmod>":"")+"</url>").join("\n")+"\n</urlset>\n";
 fs.writeFileSync(sitemapPath,xml);
 console.log("Canonical sitemap generated:",urls.size,"URLs");
+
+for (const warning of [...new Set(seoWarnings)]) console.warn('SEO audit:',warning);
+console.log('SEO audit warnings:',new Set(seoWarnings).size);
