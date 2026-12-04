@@ -210,3 +210,22 @@ console.log(`SEO descriptions, original RED chatbot markup and shared assets ver
 const files = fs.readdirSync(publicDir);
 console.log(`Static site ready in public/ (${files.length} top-level files), ${requiredServicePages.length} service pages, ${requiredProjectPages.length} project case studies and ${requiredLocationPages.length} location landing pages:`);
 for (const file of files) console.log(" -", file);
+
+// Validate and regenerate canonical sitemap from indexable pages.
+const sitemapPath = path.join(publicDir, "sitemap.xml");
+const previous = fs.readFileSync(sitemapPath, "utf8");
+const dates = new Map([...previous.matchAll(/<url>\s*<loc>([^<]+)<\/loc>\s*<lastmod>([^<]+)<\/lastmod>\s*<\/url>/g)].map(m=>[m[1],m[2]]));
+const urls = new Set();
+for (const page of htmlPages) {
+  const html = fs.readFileSync(page,"utf8");
+  if (/<meta\b(?=[^>]*name=["']robots["'])(?=[^>]*content=["'][^"']*noindex)[^>]*>/i.test(html)) continue;
+  const matches = [...html.matchAll(/<link\b(?=[^>]*rel=["']canonical["'])[^>]*href=["']([^"']+)["'][^>]*>/gi)];
+  if (matches.length !== 1) throw new Error("Expected one canonical: " + page);
+  const relative = path.relative(publicDir,page).split(path.sep).join("/").replace(/index\.html$/,"").replace(/^mj-insights\//,"insights/");
+  const expected = "https://www.mjwebdesign.in/" + relative;
+  if (matches[0][1] !== expected || urls.has(expected)) throw new Error("Incorrect or duplicate canonical: " + page);
+  urls.add(expected);
+}
+const xml = '<?xml version="1.0" encoding="UTF-8"?>\n<urlset xmlns="http://www.sitemaps.org/schemas/sitemap/0.9">\n' + [...urls].sort().map(u=>"  <url><loc>"+u+"</loc>"+(dates.has(u)?"<lastmod>"+dates.get(u)+"</lastmod>":"")+"</url>").join("\n")+"\n</urlset>\n";
+fs.writeFileSync(sitemapPath,xml);
+console.log("Canonical sitemap generated:",urls.size,"URLs");
