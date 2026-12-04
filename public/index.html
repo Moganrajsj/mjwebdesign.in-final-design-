@@ -496,6 +496,7 @@ body::after{
 
 @media(prefers-reduced-motion:reduce){.work-bento .proj,.work-bento .shot img{transition:none!important;transform:none!important}}
 </style>
+<link rel="stylesheet" href="/mj-hero-carousel.css">
 </head>
 <body>
 
@@ -513,7 +514,7 @@ body::after{
       <div class="nav-ctas"><a class="btn" style="padding:9px 18px;box-shadow:3px 3px 0 #000" href="#contact">Let’s talk</a></div>
     </div>
   </nav>
-  <header class="hero">
+  <div class="mj-hero-carousel" role="region" aria-label="Featured services"><div class="mj-hero-track" id="mj-hero-track" tabindex="0"><header class="hero">
     <div class="wrap">
       <h1 aria-label="More than just design.">More than just <em>design.</em></h1>
       
@@ -522,7 +523,7 @@ body::after{
         <a class="btn" href="#contact">Let’s talk</a>
       </div>
     </div>
-  </header>
+  </header><section class="mj-hero-card mj-hero-website" aria-label="02 / WEBSITE DEVELOPMENT"><div class="wrap mj-hero-layout"><div class="mj-hero-copy"><p class="mj-hero-label">02 / WEBSITE DEVELOPMENT</p><h2>Built for <em>business.</em></h2><a class="btn" href="/services/website-design/">Explore websites <span aria-hidden="true">↗</span></a></div><div class="mj-hero-art" data-scene="website" aria-hidden="true"><div class="mj-hero-fallback"><div class="mj-hero-shape"><span></span><i></i></div></div></div></div></section><section class="mj-hero-card mj-hero-automation" aria-label="03 / SOFTWARE &amp; AUTOMATION"><div class="wrap mj-hero-layout"><div class="mj-hero-copy"><p class="mj-hero-label">03 / SOFTWARE &amp; AUTOMATION</p><h2>Work <em>smarter.</em></h2><a class="btn" href="/services/business-software-automation/">Explore solutions <span aria-hidden="true">↗</span></a></div><div class="mj-hero-art" data-scene="automation" aria-hidden="true"><div class="mj-hero-fallback"><div class="mj-hero-shape"><b></b><b></b><b></b></div></div></div></div></section><section class="mj-hero-card mj-hero-marketing" aria-label="04 / DIGITAL MARKETING"><div class="wrap mj-hero-layout"><div class="mj-hero-copy"><p class="mj-hero-label">04 / DIGITAL MARKETING</p><h2>Make your brand <em>seen.</em></h2><a class="btn" href="/services/seo-digital-marketing/">Explore marketing <span aria-hidden="true">↗</span></a></div><div class="mj-hero-art" data-scene="marketing" aria-hidden="true"><div class="mj-hero-fallback"><div class="mj-hero-shape">✳</div></div></div></div></section></div><div class="wrap mj-hero-controls" hidden><div class="mj-hero-dots" role="group" aria-label="Choose hero banner"><button type="button" aria-label="Show Introduction" aria-controls="mj-hero-track" aria-current="true"><span></span></button><button type="button" aria-label="Show Website development" aria-controls="mj-hero-track" ><span></span></button><button type="button" aria-label="Show Software and automation" aria-controls="mj-hero-track" ><span></span></button><button type="button" aria-label="Show Digital marketing" aria-controls="mj-hero-track" ><span></span></button></div><span class="mj-hero-count" aria-hidden="true">01 / 04</span><div class="mj-hero-arrows"><button type="button" aria-label="Previous banner" disabled>←</button><button type="button" aria-label="Next banner">→</button></div></div></div>
   <div class="tick" aria-hidden="true"><div>
     <span>Websites</span><span>E-commerce</span><span>Brand identity</span><span>Creative</span><span>Brand films</span><span>Marketing</span>
     <span>Websites</span><span>E-commerce</span><span>Brand identity</span><span>Creative</span><span>Brand films</span><span>Marketing</span>
@@ -1304,5 +1305,7 @@ document.querySelectorAll('.shot').forEach(function (shot) {
   window.addEventListener('resize',schedule,{passive:true});sync();
 })();
 </script>
+<script src="/mj-hero-carousel.js" defer></script>
+<script type="module" src="/mj-hero-three.js"></script>
 </body>
 </html>
