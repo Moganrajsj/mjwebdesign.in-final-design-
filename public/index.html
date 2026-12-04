@@ -461,19 +461,18 @@ body::after{
 <script src="/mj-red-chatbot.js" defer></script>
 
 <style id="mj-bento-portfolio">
-.work.work-bento{background:#09090b;color:#fff;padding-block:clamp(64px,9vw,120px);overflow:hidden}
-.work-bento .bento-head{margin-bottom:32px}.work-bento .bento-kicker{font-weight:800;font-size:.8rem;letter-spacing:.14em;color:#fff}.work-bento .bento-kicker span,.work-bento h2 em{color:#FFD60A;font-style:normal}.work-bento h2{font-size:clamp(2.7rem,6vw,5.5rem);line-height:1.04;margin:12px 0}.work-bento .bento-intro{color:#c8c8cd;max-width:60ch}
-.work-bento .bento-grid{display:grid;grid-template-columns:repeat(12,minmax(0,1fr));gap:18px}
-.work-bento .proj,.work-bento .proj:nth-of-type(even){grid-column:span 4;display:flex;flex-direction:column;gap:0;margin:0;border:1px solid #ffffff30;border-radius:22px;overflow:hidden;color:#fff;background:var(--tile,#242424);box-shadow:none;min-width:0;transition:transform .28s ease,border-color .28s ease}
-.work-bento .proj:nth-child(1){grid-column:span 7;--tile:#102541}.work-bento .proj:nth-child(2){grid-column:span 5;--tile:#302c2a}.work-bento .proj:nth-child(3){--tile:#42332f}.work-bento .proj:nth-child(4){--tile:#183624}.work-bento .proj:nth-child(5){--tile:#152d45}
-.work-bento .proj .shot,.work-bento .proj:nth-of-type(even) .shot{order:0;aspect-ratio:16/10;border:0;margin:18px 18px 0;border-radius:13px;background:#0d0e12;isolation:isolate;box-shadow:0 10px 22px #0005}
-.work-bento .proj:nth-child(-n+2) .shot{aspect-ratio:16/8}
-.work-bento .shot img{transition:transform .45s ease;object-fit:cover}.work-bento .shot .domain{font-size:.68rem;border-radius:5px;left:8px;bottom:8px}
-.work-bento .info{padding:22px;display:flex;flex:1;flex-direction:column;align-items:flex-start;gap:10px;min-width:0}.work-bento .info .tag{font-size:.7rem;letter-spacing:.08em;text-transform:uppercase;color:#FFD60A;background:none;border:0;padding:0;margin:0}.work-bento .info h3{font-size:clamp(1.45rem,2.5vw,2.4rem);line-height:1.1;margin:0;color:#fff;overflow-wrap:anywhere}.work-bento .info p:not(.tag){color:#e2e2e2;font-size:.93rem;margin:0 0 5px}.work-bento .info .btn{margin-top:auto;box-shadow:none;border:1px solid #ffffff65;border-radius:99px;background:transparent;color:#fff;font-size:.8rem;padding:9px 15px;text-decoration:none}.work-bento .info .case-link{color:#FFD60A;margin:0;font-size:.88rem}.work-bento a:focus-visible{outline:3px solid #FFD60A;outline-offset:3px}.work-bento .shot .cover:focus-visible{outline-offset:-4px}
-.work-bento .bento-brand-art{position:absolute;inset:0;display:flex;flex-direction:column;justify-content:center;align-items:center;gap:10px;text-align:center;padding:18px;overflow:hidden;background:radial-gradient(ellipse at 80% 10%,#73645b,#211e1e 65%);color:white}.work-bento .bento-food .bento-brand-art{background:radial-gradient(ellipse at 80% 10%,#78904b,#143820 70%)}.work-bento .bento-brand-art strong{font-size:clamp(2rem,5vw,4.5rem);letter-spacing:.05em;line-height:1;z-index:1}.work-bento .bento-brand-art span,.work-bento .bento-brand-art small{font-size:.65rem;letter-spacing:.15em;z-index:1}.work-bento .bento-brand-art i{position:absolute;width:80%;height:140%;border:1px solid #ffffff40;border-radius:50%;transform:rotate(-32deg);right:-30%;top:-30%}
-@media(hover:hover){.work-bento .proj:hover{transform:translateY(-4px);border-color:#FFD60A}.work-bento .proj:hover .shot img{transform:scale(1.035)}}
+.work.work-bento{background:var(--blue,#1F3BFF);color:#fff;padding-block:clamp(52px,7vw,90px);overflow:hidden}
+.work-bento .bento-head{margin-bottom:30px}.work-bento .bento-kicker{font-weight:800;font-size:.8rem;letter-spacing:.12em;color:#fff}.work-bento .bento-kicker span,.work-bento h2 em{color:var(--yel,#FFD60A);font-style:normal}.work-bento h2{font-size:clamp(2.2rem,5vw,4.8rem);line-height:1.08;margin:12px 0}.work-bento .bento-intro{color:#fff;max-width:60ch}
+.work-bento .bento-grid{display:grid;grid-template-columns:repeat(12,minmax(0,1fr));gap:18px;padding:0 6px 8px 0}
+.work-bento .proj,.work-bento .proj:nth-of-type(even){grid-column:span 4;display:flex;flex-direction:column;gap:0;margin:0;border:3px solid #000;border-radius:0;overflow:visible;color:#000;background:#fff;box-shadow:6px 6px 0 #000;min-width:0;transition:transform .2s ease,box-shadow .2s ease}
+.work-bento .proj:nth-child(1){grid-column:span 7;background:var(--yel,#FFD60A)}.work-bento .proj:nth-child(2){grid-column:span 5}.work-bento .proj:nth-child(4){background:var(--yel,#FFD60A)}
+.work-bento .proj .shot,.work-bento .proj:nth-of-type(even) .shot{order:0;aspect-ratio:16/10;border:0;border-bottom:3px solid #000;margin:0;border-radius:0;background:#111;isolation:isolate;box-shadow:none}
+.work-bento .proj:nth-child(-n+2) .shot{aspect-ratio:16/9}.work-bento .shot img{transition:transform .3s ease;object-fit:cover;object-position:top}.work-bento .shot .domain{font-size:.68rem;border-radius:0;left:8px;bottom:8px}
+.work-bento .info{padding:clamp(14px,2vw,24px);display:flex;flex:1;flex-direction:column;align-items:flex-start;gap:10px;min-width:0}.work-bento .info .tag{font-size:.68rem;letter-spacing:.06em;text-transform:uppercase;color:#000;background:none;border:0;padding:0;margin:0;font-weight:800}.work-bento .info h3{font-size:clamp(1.1rem,2.1vw,2rem);line-height:1.13;margin:0;color:#000;overflow-wrap:anywhere}.work-bento .bento-actions{display:flex;flex-wrap:wrap;gap:12px;align-items:center;margin-top:auto;padding-top:8px;width:100%}.work-bento .info .btn{margin:0;box-shadow:none;border:2px solid #000;border-radius:0;background:#000;color:#fff;font-size:.72rem;padding:7px 9px;text-decoration:none}.work-bento .info .case-link{color:#000;margin:0;font-size:.8rem;font-weight:800;text-underline-offset:3px}.work-bento a:focus-visible{outline:3px solid #000;outline-offset:3px}.work-bento .shot .cover:focus-visible{outline:3px solid #FFD60A;outline-offset:-4px}
+.work-bento .bento-brand-art{position:absolute;inset:0;display:flex;flex-direction:column;justify-content:center;align-items:center;gap:10px;text-align:center;padding:18px;background:#111;color:#fff;pointer-events:none}.work-bento .bento-food .bento-brand-art{background:#FFD60A;color:#000}.work-bento .bento-brand-art strong{font-size:clamp(2rem,5vw,4rem);font-weight:900;letter-spacing:-.05em;line-height:1}.work-bento .bento-brand-art span,.work-bento .bento-brand-art small{font-size:.65rem;font-weight:800;letter-spacing:.12em}.work-bento .shot iframe{z-index:1}.work-bento .shot .cover{z-index:2}.work-bento .shot .domain{z-index:3}
+@media(hover:hover){.work-bento .proj:hover{transform:translate(-2px,-2px);box-shadow:8px 8px 0 #000}.work-bento .proj:hover .shot img{transform:scale(1.025)}}
 @media(max-width:850px){.work-bento .proj,.work-bento .proj:nth-child(n){grid-column:span 6}.work-bento .proj:first-child{grid-column:span 12}.work-bento .proj:nth-child(n) .shot{aspect-ratio:16/10}}
-@media(max-width:560px){.work-bento .bento-grid{gap:14px}.work-bento .proj:nth-child(n){grid-column:span 12}.work-bento .proj .shot,.work-bento .proj:nth-of-type(even) .shot{margin:12px 12px 0}.work-bento .info{padding:18px}}
+@media(max-width:560px){.work-bento .bento-grid{gap:16px}.work-bento .proj:nth-child(n){grid-column:span 12}.work-bento .info{padding:16px}}
 @media(prefers-reduced-motion:reduce){.work-bento .proj,.work-bento .shot img{transition:none!important;transform:none!important}}
 </style>
 </head>
@@ -564,23 +563,21 @@ body::after{
       <div class="info">
         <p class="tag">Telecom / Broadband</p>
         <h3>Sriram Broadband</h3>
-        <p>A digital presence for broadband plans and customer enquiries.</p>
-        <a class="btn" href="https://www.srirambroadband.com/" target="_blank" rel="noopener noreferrer">Visit website</a>
-        <a class="case-link" href="/projects/sriram-broadband/">View case study <span aria-hidden="true">→</span></a>
+        
+        <div class="bento-actions"><a class="case-link" href="/projects/sriram-broadband/">Case study <span aria-hidden="true">→</span></a><a class="btn" href="https://www.srirambroadband.com/" target="_blank" rel="noopener noreferrer">Visit site <span aria-hidden="true">↗</span></a></div>
       </div>
       </article>
 <article class="proj bento-menswear">
       <div class="shot">
-        <div class="bento-brand-art" aria-hidden="true"><span>MJ / PROJECT 02</span><strong>SPIDY</strong><small>CLOTHING · MENSWEAR</small><i></i></div>
+        <iframe data-src="https://www.spidyclothing.com" title="Spidy Clothing website preview" tabindex="-1" aria-hidden="true"></iframe><div class="bento-brand-art" aria-hidden="true"><span>02 / MENSWEAR</span><strong>SPIDY</strong><small>WEBSITE PREVIEW</small></div>
         <a class="cover" href="https://www.spidyclothing.com" target="_blank" rel="noopener noreferrer" aria-label="Visit the Spidy Clothing website"></a>
         <span class="domain">spidyclothing.com</span>
       </div>
       <div class="info">
         <p class="tag">Men’s fashion / E-commerce</p>
         <h3>Spidy Clothing</h3>
-        <p>A menswear shopping experience built around product discovery.</p>
-        <a class="btn" href="https://www.spidyclothing.com" target="_blank" rel="noopener noreferrer">Visit website</a>
-        <a class="case-link" href="/projects/spidy-clothing/">View case study <span aria-hidden="true">→</span></a>
+        
+        <div class="bento-actions"><a class="case-link" href="/projects/spidy-clothing/">Case study <span aria-hidden="true">→</span></a><a class="btn" href="https://www.spidyclothing.com" target="_blank" rel="noopener noreferrer">Visit site <span aria-hidden="true">↗</span></a></div>
       </div>
       </article>
 <article class="proj bento-fashion">
@@ -594,23 +591,21 @@ body::after{
       <div class="info">
         <p class="tag">Women’s fashion / E-commerce</p>
         <h3>AYLI</h3>
-        <p>An online store for a premium women’s fashion label.</p>
-        <a class="btn" href="https://ayli.in/" target="_blank" rel="noopener noreferrer">Visit website</a>
-        <a class="case-link" href="/projects/ayli-womens-fashion/">View case study <span aria-hidden="true">→</span></a>
+        
+        <div class="bento-actions"><a class="case-link" href="/projects/ayli-womens-fashion/">Case study <span aria-hidden="true">→</span></a><a class="btn" href="https://ayli.in/" target="_blank" rel="noopener noreferrer">Visit site <span aria-hidden="true">↗</span></a></div>
       </div>
       </article>
 <article class="proj bento-food">
       <div class="shot">
-        <div class="bento-brand-art" aria-hidden="true"><span>MJ / PROJECT 04</span><strong>UGAN</strong><small>FOODS · MASALA</small><i></i></div>
+        <iframe data-src="https://www.uganfoods.com" title="Ugan Foods website preview" tabindex="-1" aria-hidden="true"></iframe><div class="bento-brand-art" aria-hidden="true"><span>04 / FOOD BRAND</span><strong>UGAN</strong><small>WEBSITE PREVIEW</small></div>
         <a class="cover" href="https://www.uganfoods.com" target="_blank" rel="noopener noreferrer" aria-label="Visit the Ugan Foods website"></a>
         <span class="domain">uganfoods.com</span>
       </div>
       <div class="info">
         <p class="tag">Food / Brand website</p>
         <h3>Ugan Foods</h3>
-        <p>A product-focused website for a masala brand.</p>
-        <a class="btn" href="https://www.uganfoods.com" target="_blank" rel="noopener noreferrer">Visit website</a>
-        <a class="case-link" href="/projects/ugan-foods/">View case study <span aria-hidden="true">→</span></a>
+        
+        <div class="bento-actions"><a class="case-link" href="/projects/ugan-foods/">Case study <span aria-hidden="true">→</span></a><a class="btn" href="https://www.uganfoods.com" target="_blank" rel="noopener noreferrer">Visit site <span aria-hidden="true">↗</span></a></div>
       </div>
       </article>
 <article class="proj bento-trade">
@@ -627,9 +622,8 @@ body::after{
       <div class="info">
         <p class="tag">Export trade / Corporate</p>
         <h3>TM International Tradeline</h3>
-        <p>A catalogue and B2B enquiry experience for an Indian exporter.</p>
-        <a class="btn" href="https://www.tmtradeline.in/" target="_blank" rel="noopener noreferrer">Visit website</a>
-        <a class="case-link" href="/projects/tm-international-tradeline/">View case study <span aria-hidden="true">→</span></a>
+        
+        <div class="bento-actions"><a class="case-link" href="/projects/tm-international-tradeline/">Case study <span aria-hidden="true">→</span></a><a class="btn" href="https://www.tmtradeline.in/" target="_blank" rel="noopener noreferrer">Visit site <span aria-hidden="true">↗</span></a></div>
       </div>
       </article></div></div></section>
 
@@ -1022,6 +1016,13 @@ body::after{
 document.querySelectorAll('.shot').forEach(function (shot) {
   var frame = shot.querySelector('iframe');
   if (!frame) return;
+  if (frame.dataset.src) {
+    function loadPreview() { if (!frame.getAttribute('src')) frame.src=frame.dataset.src; }
+    if ('IntersectionObserver' in window) {
+      var observer=new IntersectionObserver(function(entries){if(entries.some(function(entry){return entry.isIntersecting;})){loadPreview();observer.disconnect();}},{rootMargin:'80px'});
+      observer.observe(shot);
+    } else { loadPreview(); }
+  }
   function fit() { frame.style.transform = 'scale(' + (shot.clientWidth / 1280) + ')'; }
   fit();
   if ('ResizeObserver' in window) new ResizeObserver(fit).observe(shot);
