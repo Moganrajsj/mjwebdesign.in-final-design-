@@ -460,29 +460,6 @@ body::after{
 <link rel="stylesheet" href="/mj-red-chatbot.css">
 <script src="/mj-red-chatbot.js" defer></script>
 
-<style id="mj-preview-swipe-styles">
-  .mj-preview-swipe{display:flex;flex-direction:column;align-items:center;gap:8px;padding:22px 16px 26px;margin:34px auto 0;max-width:520px;text-align:center;color:#fff;cursor:grab;touch-action:none;user-select:none;-webkit-user-select:none;-webkit-tap-highlight-color:transparent;transition:transform .2s ease}
-  .mj-preview-swipe:active{transform:scale(.98)}
-  .mj-preview-swipe:focus-visible{outline:3px solid #1F3BFF;outline-offset:4px}
-  .mj-preview-swipe .mj-preview-handle{width:58px;height:6px;border-radius:99px;background:#FFD60A;box-shadow:0 0 18px rgba(255,214,10,.35);animation:mj-preview-pulse 1.8s ease-in-out infinite;transition:width .18s ease,box-shadow .18s ease}
-  .mj-preview-swipe.is-swiping .mj-preview-handle{width:82px;box-shadow:0 0 26px rgba(255,214,10,.7)}
-  .mj-preview-swipe .mj-preview-arrow{color:#FFD60A;font-size:23px;line-height:1;animation:mj-preview-nudge 1.4s ease-in-out infinite;transition:transform .12s ease}
-  .mj-preview-swipe strong{font-size:13px;letter-spacing:.08em;text-transform:uppercase}
-  .mj-preview-swipe small{color:#aaa;font-size:12px}
-  @keyframes mj-preview-nudge{0%,100%{transform:translateY(3px)}50%{transform:translateY(-5px)}}
-  @keyframes mj-preview-pulse{0%,100%{opacity:.65;transform:scaleX(.88)}50%{opacity:1;transform:scaleX(1)}}
-  .mj-preview-overlay{position:fixed;inset:0;z-index:10050;background:#080a0c;display:flex;flex-direction:column;opacity:1;transform:translate3d(0,0,0);transition:transform .62s cubic-bezier(.18,.82,.22,1),opacity .42s ease;will-change:transform}
-  .mj-preview-overlay[hidden]{display:none}
-  .mj-preview-overlay.is-entering{opacity:.72;transform:translate3d(0,100%,0)}
-  .mj-preview-overlay.is-closing{opacity:.72;transform:translate3d(0,100%,0)}
-  .mj-preview-topbar{height:58px;min-height:58px;display:flex;align-items:center;justify-content:space-between;gap:12px;padding:0 16px;background:#111;color:#fff;border-bottom:1px solid rgba(255,255,255,.12);touch-action:none}
-  .mj-preview-back{display:flex;align-items:center;gap:9px;background:transparent;border:0;color:#fff;font:600 13px inherit;cursor:pointer;padding:10px 0}
-  .mj-preview-back span{color:#FFD60A;font-size:20px;line-height:1}
-  .mj-preview-hint{font-size:10px;letter-spacing:.12em;text-transform:uppercase;color:#888}
-  .mj-preview-frame{display:block;flex:1;width:100%;height:calc(100% - 58px);border:0;background:#080a0c}
-  body.mj-preview-open{overflow:hidden}
-  @media(prefers-reduced-motion:reduce){.mj-preview-swipe .mj-preview-handle,.mj-preview-swipe .mj-preview-arrow{animation:none}.mj-preview-overlay{transition:none}}
-</style>
 </head>
 <body>
 
@@ -954,20 +931,6 @@ body::after{
   </div></div>
 
 
-  <button class="mj-preview-swipe" id="mj-preview-swipe" type="button" aria-haspopup="dialog" aria-controls="mj-preview-overlay">
-    <span class="mj-preview-handle" aria-hidden="true"></span>
-    <span class="mj-preview-arrow" aria-hidden="true">⌃</span>
-    <strong>Swipe up to explore</strong>
-    <small>Discover what we're building at MJ Web Designs</small>
-  </button>
-  <section class="mj-preview-overlay" id="mj-preview-overlay" role="dialog" aria-modal="true" aria-label="Sai Saravana Turf website preview" hidden>
-    <div class="mj-preview-topbar" id="mj-preview-topbar">
-      <button class="mj-preview-back" id="mj-preview-close" type="button"><span aria-hidden="true">←</span> Back to MJ Web Designs</button>
-      <span class="mj-preview-hint">Swipe down to close</span>
-    </div>
-    <iframe class="mj-preview-frame" id="mj-preview-frame" title="Sai Saravana Turf website preview" data-src="/in-development/previews/sai-saravana-turf/" loading="lazy" allow="fullscreen"></iframe>
-  </section>
-
   <div class="base">
     <div class="wrap">
       <span>© 2026 MJ web designs. All rights reserved.</span>
@@ -1275,89 +1238,5 @@ document.querySelectorAll('.shot').forEach(function (shot) {
   </section>
 </div>
 
-<script id="mj-preview-swipe-script">
-(function(){
-  var trigger=document.getElementById('mj-preview-swipe');
-  var overlay=document.getElementById('mj-preview-overlay');
-  var closeButton=document.getElementById('mj-preview-close');
-  var topbar=document.getElementById('mj-preview-topbar');
-  if(!trigger||!overlay||!closeButton||!topbar)return;
-  var startY=0,startX=0,tracking=false,closing=false,closeTimer=0;
-  var reduced=window.matchMedia&&window.matchMedia('(prefers-reduced-motion: reduce)').matches;
-  function openPreview(){
-    if(!overlay.hidden||closing)return;
-    var frame=document.getElementById("mj-preview-frame");
-    if(frame && !frame.hasAttribute("src")) frame.src=frame.dataset.src;
-    overlay.hidden=false;
-    document.body.classList.add('mj-preview-open');
-    overlay.classList.add('is-entering');
-    if(reduced){
-      overlay.classList.remove('is-entering');
-      closeButton.focus();
-      return;
-    }
-    requestAnimationFrame(function(){
-      requestAnimationFrame(function(){
-        overlay.classList.remove('is-entering');
-        closeButton.focus();
-      });
-    });
-  }
-  function closePreview(){
-    if(overlay.hidden||closing)return;
-    closing=true;
-    overlay.classList.add('is-closing');
-    window.clearTimeout(closeTimer);
-    closeTimer=window.setTimeout(function(){
-      overlay.hidden=true;
-      overlay.classList.remove('is-closing','is-entering');
-      document.body.classList.remove('mj-preview-open');
-      trigger.focus();
-      closing=false;
-    },reduced?0:640);
-  }
-  trigger.addEventListener('click',openPreview);
-  trigger.addEventListener('pointerdown',function(e){
-    if(e.button!==undefined&&e.button!==0)return;
-    tracking=true;startY=e.clientY;startX=e.clientX;
-    trigger.classList.add('is-swiping');
-    try{trigger.setPointerCapture(e.pointerId);}catch(_){}
-  });
-  trigger.addEventListener('pointermove',function(e){
-    if(!tracking)return;
-    var lift=Math.max(0,Math.min(18,(startY-e.clientY)*.16));
-    var arrow=trigger.querySelector('.mj-preview-arrow');
-    if(arrow)arrow.style.transform='translateY('+(-lift)+'px)';
-  });
-  function finishOpenSwipe(e){
-    if(!tracking)return;
-    tracking=false;trigger.classList.remove('is-swiping');
-    var distance=startY-e.clientY;
-    var horizontal=Math.abs(e.clientX-startX);
-    var arrow=trigger.querySelector('.mj-preview-arrow');
-    if(arrow)arrow.style.transform='';
-    if(distance>52&&horizontal<100)openPreview();
-  }
-  trigger.addEventListener('pointerup',finishOpenSwipe);
-  trigger.addEventListener('pointercancel',function(){
-    tracking=false;trigger.classList.remove('is-swiping');
-    var arrow=trigger.querySelector('.mj-preview-arrow');if(arrow)arrow.style.transform='';
-  });
-  closeButton.addEventListener('click',closePreview);
-  topbar.addEventListener('pointerdown',function(e){
-    if(e.target.closest('button'))return;
-    tracking=true;startY=e.clientY;startX=e.clientX;
-    try{topbar.setPointerCapture(e.pointerId);}catch(_){}
-  });
-  topbar.addEventListener('pointerup',function(e){
-    if(!tracking)return;tracking=false;
-    if(e.clientY-startY>70&&Math.abs(e.clientX-startX)<110)closePreview();
-  });
-  topbar.addEventListener('pointercancel',function(){tracking=false;});
-  document.addEventListener('keydown',function(e){
-    if(e.key==='Escape'&&!overlay.hidden)closePreview();
-  });
-})();
-</script>
 </body>
 </html>
