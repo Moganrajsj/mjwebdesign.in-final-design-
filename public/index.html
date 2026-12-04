@@ -472,7 +472,28 @@ body::after{
 .work-bento .bento-brand-art{position:absolute;inset:0;display:flex;flex-direction:column;justify-content:center;align-items:center;gap:10px;text-align:center;padding:18px;background:#111;color:#fff;pointer-events:none}.work-bento .bento-food .bento-brand-art{background:#FFD60A;color:#000}.work-bento .bento-brand-art strong{font-size:clamp(2rem,5vw,4rem);font-weight:900;letter-spacing:-.05em;line-height:1}.work-bento .bento-brand-art span,.work-bento .bento-brand-art small{font-size:.65rem;font-weight:800;letter-spacing:.12em}.work-bento .shot iframe{z-index:1}.work-bento .shot .cover{z-index:2}.work-bento .shot .domain{z-index:3}
 @media(hover:hover){.work-bento .proj:hover{transform:translate(-2px,-2px);box-shadow:8px 8px 0 #000}.work-bento .proj:hover .shot img{transform:scale(1.025)}}
 @media(max-width:850px){.work-bento .proj,.work-bento .proj:nth-child(n){grid-column:span 6}.work-bento .proj:first-child{grid-column:span 12}.work-bento .proj:nth-child(n) .shot{aspect-ratio:16/10}}
-@media(max-width:560px){.work-bento .bento-grid{gap:16px}.work-bento .proj:nth-child(n){grid-column:span 12}.work-bento .info{padding:16px}}
+.work-bento .bento-swipe-hint,.work-bento .bento-mobile-controls{display:none}
+@media(max-width:767px){
+.work-bento .bento-head{margin-bottom:18px}
+.work-bento .bento-swipe-hint{display:flex;justify-content:space-between;align-items:center;font-size:.8rem;font-weight:800;letter-spacing:.04em;margin:0 0 10px;color:#fff}
+.work-bento .bento-swipe-hint span{font-size:1.2rem;color:var(--yel,#FFD60A)}
+.work-bento .bento-grid{display:grid;grid-template-columns:none;grid-auto-flow:column;grid-auto-columns:86%;grid-template-rows:1fr;gap:16px;overflow-x:auto;overflow-y:hidden;scroll-snap-type:x mandatory;overscroll-behavior-x:contain;scrollbar-width:none;padding:3px 0 10px;scroll-behavior:auto;align-items:stretch;min-width:0}
+.work-bento .bento-grid::-webkit-scrollbar{display:none}
+.work-bento .bento-grid:after{content:"";width:0;grid-row:1;grid-column:6;pointer-events:none}.work-bento .bento-grid{grid-template-columns:repeat(5,86%) minmax(0,calc(14% - 16px));grid-auto-columns:auto}
+.work-bento .proj,.work-bento .proj:nth-child(n),.work-bento .proj:nth-of-type(even){grid-column:auto;grid-row:1;scroll-snap-align:start;scroll-snap-stop:always;min-width:0;transform:none;box-shadow:5px 5px 0 #000}
+.work-bento .proj:nth-child(n) .shot{aspect-ratio:16/10}
+.work-bento .info{padding:16px}.work-bento .info h3{font-size:clamp(1.25rem,4.7vw,1.8rem)}
+.work-bento .bento-actions{gap:12px}.work-bento .bento-actions a{min-height:44px;display:inline-flex;align-items:center}
+.work-bento .bento-mobile-controls:not([hidden]){display:flex;align-items:center;justify-content:space-between;margin-top:8px;gap:10px}
+.work-bento .bento-dots{display:flex;gap:0;align-items:center}
+.work-bento .bento-dot{display:grid;place-items:center;background:transparent;border:0;width:28px;height:44px;padding:0;cursor:pointer}
+.work-bento .bento-dot span{display:block;width:8px;height:8px;border:1px solid white;background:transparent;border-radius:50%;transition:width .18s ease}
+.work-bento .bento-dot[aria-current="true"] span{width:18px;border-radius:8px;background:var(--yel,#FFD60A);border-color:var(--yel,#FFD60A)}
+.work-bento .bento-dot:focus-visible,.work-bento .bento-grid:focus-visible{outline:2px solid #FFD60A;outline-offset:-2px}
+.work-bento .bento-count{font-size:.75rem;font-weight:800;letter-spacing:.1em;color:#fff;font-variant-numeric:tabular-nums}
+}
+@media(prefers-reduced-motion:reduce){.work-bento .bento-dot span{transition:none}}
+
 @media(prefers-reduced-motion:reduce){.work-bento .proj,.work-bento .shot img{transition:none!important;transform:none!important}}
 </style>
 </head>
@@ -552,7 +573,7 @@ body::after{
   </div>
 </section>
 
-<section class="work work-bento" id="work" aria-labelledby="work-title"><div class="wrap"><div class="bento-head"><p class="bento-kicker">OUR WORK <span>/ 01 — 05</span></p><h2 id="work-title">Selected <em>projects.</em></h2><p class="bento-intro">Real businesses. Thoughtful design. Digital experiences.</p></div><div class="bento-grid"><article class="proj bento-telecom">
+<section class="work work-bento" id="work" aria-labelledby="work-title"><div class="wrap"><div class="bento-head"><p class="bento-kicker">OUR WORK <span>/ 01 — 05</span></p><h2 id="work-title">Selected <em>projects.</em></h2><p class="bento-intro">Real businesses. Thoughtful design. Digital experiences.</p></div><p class="bento-swipe-hint" id="bento-swipe-hint">Swipe to explore <span aria-hidden="true">↔</span></p><div class="bento-grid" id="bento-project-track"><article class="proj bento-telecom">
       <div class="shot">
         <!-- srirambroadband.com sends X-Frame-Options: SAMEORIGIN, so browsers refuse to embed it.
              Showing a 1280x800 screenshot (sriram-broadband.jpg) instead so the card still displays the site. -->
@@ -625,7 +646,7 @@ body::after{
         
         <div class="bento-actions"><a class="case-link" href="/projects/tm-international-tradeline/">Case study <span aria-hidden="true">→</span></a><a class="btn" href="https://www.tmtradeline.in/" target="_blank" rel="noopener noreferrer">Visit site <span aria-hidden="true">↗</span></a></div>
       </div>
-      </article></div></div></section>
+      </article></div><div class="bento-mobile-controls" hidden><div class="bento-dots" role="group" aria-label="Choose project"><button type="button" class="bento-dot" data-project="0" aria-label="Show Sriram Broadband" aria-controls="bento-project-track" aria-current="true"><span aria-hidden="true"></span></button><button type="button" class="bento-dot" data-project="1" aria-label="Show Spidy Clothing" aria-controls="bento-project-track"><span aria-hidden="true"></span></button><button type="button" class="bento-dot" data-project="2" aria-label="Show AYLI" aria-controls="bento-project-track"><span aria-hidden="true"></span></button><button type="button" class="bento-dot" data-project="3" aria-label="Show Ugan Foods" aria-controls="bento-project-track"><span aria-hidden="true"></span></button><button type="button" class="bento-dot" data-project="4" aria-label="Show TM International Tradeline" aria-controls="bento-project-track"><span aria-hidden="true"></span></button></div><span class="bento-count" aria-hidden="true">01 / 05</span></div></div></section>
 
 
 
@@ -1245,5 +1266,43 @@ document.querySelectorAll('.shot').forEach(function (shot) {
   </section>
 </div>
 
+<script id="mj-bento-mobile-swipe">
+(function(){
+  var track=document.getElementById('bento-project-track');
+  var controls=document.querySelector('#work .bento-mobile-controls');
+  if(!track||!controls)return;
+  var cards=Array.from(track.querySelectorAll('.proj'));
+  var dots=Array.from(controls.querySelectorAll('.bento-dot'));
+  var counter=controls.querySelector('.bento-count');
+  var mobile=window.matchMedia('(max-width: 767px)');
+  var reduced=window.matchMedia('(prefers-reduced-motion: reduce)');
+  var scheduled=false;
+  function offset(card){return card.getBoundingClientRect().left-track.getBoundingClientRect().left+track.scrollLeft;}
+  function activeIndex(){
+    var best=0,distance=Infinity;
+    cards.forEach(function(card,i){var d=Math.abs(offset(card)-track.scrollLeft);if(d<distance){distance=d;best=i;}});
+    if(track.scrollLeft>0&&track.scrollLeft>=track.scrollWidth-track.clientWidth-3)best=cards.length-1;
+    return best;
+  }
+  function update(){
+    scheduled=false;if(!mobile.matches)return;
+    var active=activeIndex();
+    dots.forEach(function(dot,i){if(i===active)dot.setAttribute('aria-current','true');else dot.removeAttribute('aria-current');});
+    if(counter)counter.textContent=String(active+1).padStart(2,'0')+' / '+String(cards.length).padStart(2,'0');
+  }
+  function schedule(){if(!scheduled){scheduled=true;requestAnimationFrame(update);}}
+  function go(i){if(!mobile.matches||!cards[i])return;track.scrollTo({left:offset(cards[i]),behavior:reduced.matches?'auto':'smooth'});}
+  function sync(){
+    controls.hidden=!mobile.matches;
+    if(mobile.matches){track.tabIndex=0;track.setAttribute('aria-label','Swipe through selected projects');track.setAttribute('role','region');schedule();}
+    else{track.removeAttribute('tabindex');track.removeAttribute('aria-label');track.removeAttribute('role');track.scrollLeft=0;}
+  }
+  dots.forEach(function(dot,i){dot.addEventListener('click',function(){go(i);});});
+  track.addEventListener('scroll',schedule,{passive:true});
+  track.addEventListener('keydown',function(e){if(e.target!==track||!mobile.matches)return;var i=activeIndex();if(e.key==='ArrowRight')i=Math.min(cards.length-1,i+1);else if(e.key==='ArrowLeft')i=Math.max(0,i-1);else if(e.key==='Home')i=0;else if(e.key==='End')i=cards.length-1;else return;e.preventDefault();go(i);});
+  if(mobile.addEventListener)mobile.addEventListener('change',sync);else mobile.addListener(sync);
+  window.addEventListener('resize',schedule,{passive:true});sync();
+})();
+</script>
 </body>
 </html>
