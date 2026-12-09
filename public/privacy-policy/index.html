@@ -2,12 +2,12 @@
 <html lang="en-IN">
 <head>
 <!-- Google Tag Manager -->
-<script async src="https://www.googletagmanager.com/gtm.js?id=GTM-5J2XM99H"></script>
 <script>
   window.dataLayer = window.dataLayer || [];
+  window.dataLayer.push({"gtm.start": Date.now(), event: "gtm.js"});
   function gtag(){dataLayer.push(arguments);}
-  gtag('js', new Date());
 </script>
+<script async src="https://www.googletagmanager.com/gtm.js?id=GTM-5J2XM99H"></script>
 <!-- End Google Tag Manager -->
 
 <meta charset="utf-8">
@@ -31,6 +31,8 @@
 <link href="https://fonts.googleapis.com/css2?family=Unbounded:wght@500;700;800&family=Manrope:wght@400;500;600;700;800&display=swap" rel="stylesheet">
 <link rel="stylesheet" href="/service-page.css">
 <style>
+.logo-brand{display:inline-flex;align-items:center;gap:10px}
+.logo-brand img{width:34px;height:34px;object-fit:contain;display:block;flex:none}
 .policy-hero{padding:clamp(48px,8vw,82px) 0;background:var(--yellow);border-bottom:3px solid var(--line)}
 .policy-hero h1{max-width:900px;margin-top:22px;font-size:clamp(2.5rem,7vw,5.6rem)}
 .policy-hero p{max-width:720px;margin-top:20px;font-size:1.08rem;font-weight:700}
@@ -63,19 +65,19 @@
 <body>
 <header class="site-head">
   <div class="wrap nav">
-    <a class="logo" href="/">MJ WEB DESIGNS</a>
+    <a class="logo logo-brand" href="/"><img src="/favicon-192x192.png" alt="" width="34" height="34" decoding="async"><span>MJ Web Designs</span></a>
     <nav class="nav-links" aria-label="Main navigation">
-      <a href="/#services">Services</a><a href="/#work">Work</a><a href="/#process">Process</a><a href="/#reviews">Reviews</a>
+      <a href="/#services">Services</a><a href="/#work">Work</a><a href="/insights/">Insights</a><a href="/about-us/">About</a>
     </nav>
-    <a class="nav-cta" href="/#contact">Let's talk</a>
+    <a class="nav-cta" href="/#contact">Let’s talk</a>
   </div>
 </header>
 <main>
   <section class="policy-hero">
     <div class="wrap">
-      <span class="eyebrow">MJ WEB DESIGNS · LEGAL</span>
+      <span class="eyebrow">MJ Web Designs · Legal</span>
       <h1>Privacy Policy</h1>
-      <p>Your trust matters. This page explains what information we receive when you use our website, why we use it and the choices available to you.</p>
+      <p>Your trust matters. This page explains what information we receive when you visit our website or submit an enquiry, how we protect it and the choices available to you.</p>
       <div class="policy-meta">Last updated: 7 November 2026</div>
     </div>
   </section>
@@ -98,8 +100,8 @@
     <article class="policy-content">
       <section id="about">
         <h2>1. Who we are</h2>
-        <p>MJ Web Designs is a website design and digital services studio based in Dharmapuri, Tamil Nadu, India. In this policy, “MJ Web Designs”, “we”, “us” and “our” refer to the team operating this website at <strong>www.mjwebdesign.in</strong>.</p>
-        <p>This policy applies to information collected through this website and its project enquiry form. It does not automatically apply to third-party websites you may visit through links on our site.</p>
+        <p>MJ Web Designs is a website design, software development and digital marketing company based in Dharmapuri, Tamil Nadu, India. In this policy, “MJ Web Designs”, “we”, “us” and “our” refer to the company operating <strong>www.mjwebdesign.in</strong>.</p>
+        <p>This policy applies to information collected through this website, our on-site AI assistant RED and our project enquiry form. It does not apply to external third-party websites linked from our pages or client portfolio.</p>
       </section>
       <section id="collect">
         <h2>2. Information we collect</h2>
@@ -127,21 +129,21 @@
       </section>
       <section id="sharing">
         <h2>4. Sharing and service providers</h2>
-        <p>We may share the minimum information needed with service providers that help us operate the website or respond to enquiries. Based on the current website setup, these may include:</p>
+        <p>To operate the website reliably and respond to client enquiries, we share only the minimum necessary data with trusted infrastructure providers:</p>
         <ul>
-          <li><strong>Vercel:</strong> website hosting and delivery infrastructure.</li>
-          <li><strong>Google / Gmail:</strong> email infrastructure used to deliver project enquiries to our business inbox.</li>
-          <li><strong>Google Gemini:</strong> processes messages and recent conversation context submitted to RED. Do not enter sensitive information into the chatbot.</li>
-          <li><strong>Google Tag Manager:</strong> manages website measurement tags; configured tags may process usage data.</li>
-          <li><strong>WhatsApp and embedded portfolio sites:</strong> operate under their own privacy policies when accessed.</li>
-          <li><strong>Google Fonts:</strong> font delivery for the website's visual presentation.</li>
+          <li><strong>Vercel:</strong> cloud hosting, routing and serverless delivery infrastructure.</li>
+          <li><strong>Google / Gmail:</strong> business email infrastructure used to deliver project enquiries securely to our studio inbox.</li>
+          <li><strong>Google Gemini:</strong> processes messages and recent conversation context submitted to RED, our on-site AI assistant. Please do not enter confidential or sensitive personal information in chat.</li>
+          <li><strong>Google Tag Manager:</strong> manages website measurement tags; configured tags may process anonymised or aggregated usage events.</li>
+          <li><strong>WhatsApp and client portfolio sites:</strong> operate under their respective privacy policies when you choose to open them.</li>
+          <li><strong>Google Fonts:</strong> web font delivery for typography across our pages.</li>
         </ul>
-        <p>These providers may process technical or submitted information as necessary to provide their services and under their own terms and privacy policies. We may also disclose information if required by law, to protect our rights or to address security and fraud concerns.</p>
+        <p>Each provider processes technical or submitted data solely as required to deliver its service under its applicable terms and privacy commitments. We may also disclose information where required by applicable law, to protect our legal rights or to prevent abuse and security incidents.</p>
       </section>
       <section id="cookies">
         <h2>5. Cookies and technical data</h2>
-        <p>Our website is primarily an informational website. We do not currently use the enquiry form to collect payment details or require visitors to create an account. Hosting and infrastructure providers may use logs or similar technical mechanisms to deliver, protect and troubleshoot the website.</p>
-        <p>If we change analytics, advertising pixels, embedded content or other technologies that materially change how information is collected, we will update this policy and provide any notices or choices required by applicable law. You can also manage cookies through your browser settings; blocking some technologies may affect how parts of a website work.</p>
+        <p>Our website is an informational and project enquiry platform—we do not require visitor accounts or collect payment card credentials through our forms. Hosting and measurement providers may use standard server logs, cookies or similar technical identifiers to deliver pages, maintain security and measure site performance.</p>
+        <p>If we introduce new analytics, advertising tags or embedded features that materially change how visitor data is processed, we will update this policy accordingly. You can control or clear cookies at any time in your browser settings, though disabling certain features may affect site functionality.</p>
       </section>
       <section id="security">
         <h2>6. Storage, retention and security</h2>
@@ -169,7 +171,7 @@
           <li>Phone: <a href="tel:+919843176704">+91 98431 76704</a></li>
           <li>Location: Dharmapuri, Tamil Nadu, India.</li>
         </ul>
-        <div class="policy-note">This page is general website privacy information and is not legal advice. If your business practices or applicable legal obligations change, have the policy reviewed by a qualified legal professional.</div>
+        <div class="policy-note">This Privacy Policy outlines how MJ Web Designs handles enquiry and website data at <strong>www.mjwebdesign.in</strong>. If you need clarification on any section before sharing project details, please email <a href="mailto:info@mjwebdesign.in">info@mjwebdesign.in</a>.</div>
       </section>
     </article>
   </div>

@@ -131,6 +131,7 @@ const server = http.createServer(async (req, res) => {
 
   // Resolve inside PUBLIC to prevent path traversal.
   if (urlPath === '/insights' || urlPath.startsWith('/insights/')) urlPath = '/mj-insights' + urlPath.slice(9);
+  if (urlPath === '/tamil-nadu' || urlPath.startsWith('/tamil-nadu/')) urlPath = '/website-design-company-tamil-nadu' + urlPath.slice(11);
   let filePath = path.resolve(PUBLIC, '.' + urlPath);
   if (filePath !== PUBLIC && !filePath.startsWith(PUBLIC + path.sep)) return send(res, 403, "Forbidden");
 

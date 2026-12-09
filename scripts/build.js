@@ -236,7 +236,7 @@ for (const page of htmlPages) {
   if (/<meta\b(?=[^>]*name=["']robots["'])(?=[^>]*content=["'][^"']*noindex)[^>]*>/i.test(html)) continue;
   const matches = [...html.matchAll(/<link\b(?=[^>]*rel=["']canonical["'])[^>]*href=["']([^"']+)["'][^>]*>/gi)];
   if (matches.length !== 1) throw new Error("Expected one canonical: " + page);
-  const relative = path.relative(publicDir,page).split(path.sep).join("/").replace(/index\.html$/,"").replace(/^mj-insights\//,"insights/");
+  const relative = path.relative(publicDir,page).split(path.sep).join("/").replace(/index\.html$/,"").replace(/^mj-insights\//,"insights/").replace(/^website-design-company-tamil-nadu\//,"tamil-nadu/");
   const expected = "https://www.mjwebdesign.in/" + relative;
   if (matches[0][1] !== expected || urls.has(expected)) throw new Error("Incorrect or duplicate canonical: " + page);
   urls.add(expected);
@@ -250,7 +250,7 @@ for (const page of htmlPages) {
     try { JSON.parse(match[1]); } catch { seoWarnings.push("Invalid JSON-LD: " + page); }
   }
   for (const match of html.matchAll(/<a\b[^>]*href=["'](\/[^/"'][^"']*|\/)["']/gi)) {
-    const href = match[1].split(/[?#]/)[0].replace(/^\/insights(?=\/|$)/,"/mj-insights");
+    const href = match[1].split(/[?#]/)[0].replace(/^\/insights(?=\/|$)/,"/mj-insights").replace(/^\/tamil-nadu(?=\/|$)/,"/website-design-company-tamil-nadu");
     const target = path.join(publicDir,href);
     if (!fs.existsSync(target) && !fs.existsSync(path.join(target,"index.html"))) seoWarnings.push("Broken internal link: " + page + " -> " + match[1]);
   }
@@ -262,3 +262,44 @@ console.log("Canonical sitemap generated:",urls.size,"URLs");
 
 for (const warning of [...new Set(seoWarnings)]) console.warn('SEO audit:',warning);
 console.log('SEO audit warnings:',new Set(seoWarnings).size);
+
+// Media audit: every <img>/<video> must point at a real file, reserve its space, and stay within budget.
+const mediaErrors = [];
+const IMAGE_BUDGET = 400 * 1024, VIDEO_BUDGET = 4 * 1024 * 1024;
+const checkedMedia = new Set();
+function mediaFile(src, page) {
+  if (!src || /^(https?:|data:)/i.test(src)) return null;
+  const clean = src.split(/[?#]/)[0];
+  return clean.startsWith("/") ? path.join(publicDir, clean) : path.join(path.dirname(page), clean);
+}
+function checkMedia(src, page, budget) {
+  const file = mediaFile(src, page);
+  if (!file) return;
+  if (!fs.existsSync(file)) { mediaErrors.push("Missing media file: " + src + " in " + page); return; }
+  if (checkedMedia.has(file)) return;
+  checkedMedia.add(file);
+  if (fs.statSync(file).size > budget) mediaErrors.push("Media over budget (" + Math.round(fs.statSync(file).size / 1024) + "KB): " + src);
+}
+for (const page of htmlPages) {
+  const html = fs.readFileSync(page, "utf8").replace(/<!--[\s\S]*?-->/g, "");
+  for (const [tag] of html.matchAll(/<img\b[^>]*>/gi)) {
+    const attr = (n) => (tag.match(new RegExp("\\s" + n + "=[\"']([^\"']*)[\"']", "i")) || [])[1];
+    if (attr("alt") === undefined) mediaErrors.push("Image missing alt: " + page + " " + tag.slice(0, 90));
+    if (!attr("width") || !attr("height")) mediaErrors.push("Image missing width/height: " + page + " " + tag.slice(0, 90));
+    checkMedia(attr("src"), page, IMAGE_BUDGET);
+    for (const part of (attr("srcset") || "").split(",")) checkMedia(part.trim().split(/\s+/)[0], page, IMAGE_BUDGET);
+  }
+  for (const [tag] of html.matchAll(/<video\b[^>]*>/gi)) {
+    const attr = (n) => (tag.match(new RegExp("\\s" + n + "=[\"']([^\"']*)[\"']", "i")) || [])[1];
+    if (!attr("poster")) mediaErrors.push("Video missing poster: " + page);
+    if (!attr("width") || !attr("height")) mediaErrors.push("Video missing width/height: " + page);
+    checkMedia(attr("poster"), page, IMAGE_BUDGET);
+    checkMedia(attr("data-src") || attr("src"), page, VIDEO_BUDGET);
+  }
+}
+if (mediaErrors.length) {
+  for (const e of mediaErrors) console.error("Media audit:", e);
+  console.error("Build failed: media audit found", mediaErrors.length, "problem(s).");
+  process.exit(1);
+}
+console.log("Media audit passed:", checkedMedia.size, "media files referenced.");

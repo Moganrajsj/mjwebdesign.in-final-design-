@@ -2,12 +2,12 @@
 <html lang="en">
 <head>
 <!-- Google Tag Manager -->
-<script async src="https://www.googletagmanager.com/gtm.js?id=GTM-5J2XM99H"></script>
 <script>
   window.dataLayer = window.dataLayer || [];
+  window.dataLayer.push({"gtm.start": Date.now(), event: "gtm.js"});
   function gtag(){dataLayer.push(arguments);}
-  gtag('js', new Date());
 </script>
+<script async src="https://www.googletagmanager.com/gtm.js?id=GTM-5J2XM99H"></script>
 <!-- End Google Tag Manager -->
 
 <meta charset="utf-8">
@@ -39,7 +39,7 @@
       "@id": "https://www.mjwebdesign.in/#organization",
       "name": "MJ Web Designs",
       "url": "https://www.mjwebdesign.in/",
-      "description": "Digital design and development studio offering websites, e-commerce, brand identity, creative content, brand films, SEO and digital marketing.",
+      "description": "Website design, software development and digital marketing company in Dharmapuri, Tamil Nadu, offering business websites, online stores, business software, branding, video and SEO.",
       "email": "info@mjwebdesign.in",
       "telephone": "+91 98431 76704",
       "sameAs": [
@@ -123,7 +123,13 @@ h2{font-size:clamp(1.9rem,4.6vw,3.4rem);font-weight:800}
 .links{display:flex;gap:28px;list-style:none;margin:0;padding:0;font-weight:700}
 .nav-ctas{display:flex;align-items:center;gap:12px}
 .links a{text-decoration:none}.links a:hover{text-decoration:underline;text-decoration-thickness:3px}
-.hero{padding:84px 0 72px;overflow-x:clip}
+.hero{position:relative;isolation:isolate;padding:clamp(48px,5.5vw,72px) 0 clamp(32px,4vw,48px);overflow:hidden;display:flex;align-items:center}
+.hero::before,.hero::after{content:"";position:absolute;pointer-events:none;z-index:-1}
+.hero::before{inset:-25%;background:radial-gradient(circle at 22% 28%,rgba(255,244,130,.75) 0%,transparent 48%),radial-gradient(circle at 78% 72%,rgba(240,180,0,.55) 0%,transparent 52%);animation:heroGlow 14s ease-in-out infinite alternate}
+.hero::after{inset:-28px;background-image:radial-gradient(rgba(0,0,0,.09) 1.5px,transparent 1.5px);background-size:28px 28px;animation:heroGrid 12s linear infinite}
+@keyframes heroGlow{0%{transform:translate3d(-3%,-2%,0) scale(1)}100%{transform:translate3d(4%,3%,0) scale(1.06)}}
+@keyframes heroGrid{0%{transform:translate3d(0,0,0)}100%{transform:translate3d(-28px,-28px,0)}}
+.hero .wrap{width:100%}
 .hero h1{font-size:clamp(2.8rem,10.5vw,8.6rem);font-weight:800;letter-spacing:-.06em;line-height:.9}
 .hero h1 em{font-style:normal;background:#000;color:var(--yel);padding:0 .12em;display:inline-block;transform:rotate(-2deg);position:relative}
 .hero h1 .w{display:inline-block;white-space:nowrap;position:relative}
@@ -151,15 +157,24 @@ h2{font-size:clamp(1.9rem,4.6vw,3.4rem);font-weight:800}
 .hero h1.anim .dd .dot{animation:hdot 1.1s ease-out var(--dd) both,hhop 4.5s ease-in-out calc(var(--dd) + 2s) infinite}
 @keyframes hdot{0%{opacity:0;transform:translate(var(--fx),-5em) scale(.7,1.5);animation-timing-function:cubic-bezier(.5,0,1,.6)}12%{opacity:1}52%{transform:translate(0,0) scale(1.45,.6);animation-timing-function:ease-out}66%{transform:translate(0,-.45em) scale(.85,1.25);animation-timing-function:ease-in}80%{transform:translate(0,0) scale(1.18,.86);animation-timing-function:ease-out}90%{transform:translate(0,-.1em) scale(.97,1.05)}}
 @keyframes hhop{0%,86%,100%{transform:none}92%{transform:translateY(-.14em) scale(.92,1.1)}96%{transform:translateY(0) scale(1.1,.9)}}
-@media (prefers-reduced-motion:reduce){.hero h1.anim > .w::after,.hero h1.anim em::after{display:none}}
+@media (prefers-reduced-motion:reduce){.hero h1.anim > .w::after,.hero h1.anim em::after{display:none}.hero::before,.hero::after{animation:none}}
+/* banner 1: copy + 3D MJ scene */
+.hero-layout{display:grid;grid-template-columns:minmax(0,1.1fr) minmax(0,.9fr);align-items:center;gap:clamp(16px,3vw,40px)}
+.hero-copy{position:relative;z-index:1;min-width:0}
+@media (min-width:701px){.hero h1{font-size:clamp(2.8rem,6.4vw,6.6rem)}}
+@media (max-width:700px){.hero-layout{grid-template-columns:1fr;gap:8px}}
 .tick{border-top:3px solid #000;background:#000;color:var(--yel);overflow:hidden;white-space:nowrap}
 .tick div{display:inline-block;padding:14px 0;font:800 1.1rem var(--d);animation:slide 26s linear infinite}
 .tick span{margin:0 26px}
 @keyframes slide{to{transform:translateX(-50%)}}
 
 /* services: stacking cards */
-.svc-lead{color:var(--muted);margin-top:14px;max-width:46ch}
-.stack{margin-top:48px}
+.svc-lead{color:var(--muted);margin-top:14px;max-width:56ch}
+.svc-pills{display:flex;flex-wrap:wrap;gap:10px;margin:22px 0 0}
+.svc-pills a{display:inline-flex;align-items:center;gap:7px;padding:9px 15px;border:3px solid var(--line);background:var(--bg);color:var(--ink);box-shadow:4px 4px 0 var(--line);font:800 .86rem/1.2 var(--b);text-decoration:none;transition:transform .12s,box-shadow .12s,background .12s,color .12s}
+.svc-pills a::after{content:"↗";font-weight:800}
+.svc-pills a:hover{transform:translate(2px,2px);box-shadow:2px 2px 0 var(--line);background:var(--yel);color:#000}
+.stack{margin-top:44px}
 .sv{position:sticky;top:calc(env(safe-area-inset-top,0px) + 32px + var(--i)*18px);display:grid;grid-template-columns:auto 1fr auto;gap:36px;align-items:center;min-height:300px;padding:36px 44px;border:3px solid var(--line);box-shadow:8px 8px 0 var(--line);margin-bottom:32px}
 .sv-n{font:800 clamp(3rem,8vw,6rem)/1 var(--d);letter-spacing:-.06em}
 .sv h3{font-size:clamp(1.8rem,4vw,3rem);font-weight:800}
@@ -321,7 +336,7 @@ blockquote footer{margin-top:18px;color:var(--muted);font-size:.95rem}
 .ft .cta{display:grid;grid-template-columns:1.4fr 1fr;gap:48px;align-items:center;padding:72px 0 64px;margin:0}
 .ft .cta h2{font:800 clamp(2.6rem,8vw,6.2rem)/.92 var(--d);letter-spacing:-.06em;margin:0}
 .ft .cta h2 em{font-style:normal;background:#000;color:var(--yel);padding:0 .12em;display:inline-block;transform:rotate(-2deg);margin-top:.08em}
-.ft .cta p{margin:22px 0 0;font-weight:700;font-size:1.2rem;max-width:30ch}
+.ft .cta p{margin:22px 0 0;font-weight:700;font-size:1.2rem;max-width:36ch}
 .ft .btn{display:inline-block;margin-top:30px;padding:16px 30px;font:700 1rem var(--b);text-decoration:none;background:var(--blue);color:#fff;border:3px solid #000;box-shadow:5px 5px 0 #000}
 .ft .btn:hover{transform:translate(3px,3px);box-shadow:2px 2px 0 #000}
 .ft .box{background:#fff;border:3px solid #000;box-shadow:8px 8px 0 var(--blue);padding:26px 28px;display:grid;gap:18px;color:#000}
@@ -347,7 +362,7 @@ blockquote footer{margin-top:18px;color:var(--muted);font-size:.95rem}
 .ft .cols a{text-decoration:none}
 .ft .cols a:hover{text-decoration:underline;text-decoration-thickness:3px}
 .ft .brand{font:800 1.5rem var(--d);letter-spacing:-.05em}
-.ft .blurb{margin:12px 0 0;max-width:30ch;font-weight:500}
+.ft .blurb{margin:12px 0 0;max-width:33ch;font-weight:500}
 .ft .tick{background:#000;color:var(--yel);overflow:hidden;white-space:nowrap;border-top:3px solid #000}
 .ft .tick div{display:inline-block;padding:15px 0;font:800 1.05rem var(--d);letter-spacing:-.02em;animation:slide 30s linear infinite}
 .ft .tick span{margin:0 24px}
@@ -426,7 +441,7 @@ blockquote footer{margin-top:18px;color:var(--muted);font-size:.95rem}
 .work-bento .bento-grid{display:grid;grid-template-columns:repeat(12,minmax(0,1fr));gap:18px;padding:0 6px 8px 0}
 .work-bento .proj,.work-bento .proj:nth-of-type(even){grid-column:span 4;display:flex;flex-direction:column;gap:0;margin:0;border:3px solid #000;border-radius:0;overflow:visible;color:#000;background:#fff;box-shadow:6px 6px 0 #000;min-width:0;transition:transform .2s ease,box-shadow .2s ease}
 .work-bento .proj:nth-child(1){grid-column:span 7;background:var(--yel,#FFD60A)}.work-bento .proj:nth-child(2){grid-column:span 5}.work-bento .proj:nth-child(4){background:var(--yel,#FFD60A)}
-.work-bento .proj .shot,.work-bento .proj:nth-of-type(even) .shot{order:0;aspect-ratio:16/10;border:0;border-bottom:3px solid #000;margin:0;border-radius:0;background:#111;isolation:isolate;box-shadow:none}
+.work-bento .proj .shot,.work-bento .proj:nth-of-type(even) .shot{order:0;aspect-ratio:16/10;border:0;margin:0;border-radius:0;background:#111;isolation:isolate;box-shadow:none;height:100%}
 .work-bento .proj:nth-child(-n+2) .shot{aspect-ratio:16/9}.work-bento .shot img{transition:transform .3s ease;object-fit:cover;object-position:top}.work-bento .shot .domain{font-size:.68rem;border-radius:0;left:8px;bottom:8px}
 .work-bento .info{padding:clamp(14px,2vw,24px);display:flex;flex:1;flex-direction:column;align-items:flex-start;gap:10px;min-width:0}.work-bento .info .tag{font-size:.68rem;letter-spacing:.06em;text-transform:uppercase;color:#000;background:none;border:0;padding:0;margin:0;font-weight:800}.work-bento .info h3{font-size:clamp(1.1rem,2.1vw,2rem);line-height:1.13;margin:0;color:#000;overflow-wrap:anywhere}.work-bento .bento-actions{display:flex;flex-wrap:wrap;gap:12px;align-items:center;margin-top:auto;padding-top:8px;width:100%}.work-bento .info .btn{margin:0;box-shadow:none;border:2px solid #000;border-radius:0;background:#000;color:#fff;font-size:.72rem;padding:7px 9px;text-decoration:none}.work-bento .info .case-link{color:#000;margin:0;font-size:.8rem;font-weight:800;text-underline-offset:3px}.work-bento a:focus-visible{outline:3px solid #000;outline-offset:3px}.work-bento .shot .cover:focus-visible{outline:3px solid #FFD60A;outline-offset:-4px}
 .work-bento .bento-brand-art{position:absolute;inset:0;display:flex;flex-direction:column;justify-content:center;align-items:center;gap:10px;text-align:center;padding:18px;background:#111;color:#fff;pointer-events:none}.work-bento .bento-food .bento-brand-art{background:#FFD60A;color:#000}.work-bento .bento-brand-art strong{font-size:clamp(2rem,5vw,4rem);font-weight:900;letter-spacing:-.05em;line-height:1}.work-bento .bento-brand-art span,.work-bento .bento-brand-art small{font-size:.65rem;font-weight:800;letter-spacing:.12em}.work-bento .shot iframe{z-index:1}.work-bento .shot .cover{z-index:2}.work-bento .shot .domain{z-index:3}
@@ -456,7 +471,8 @@ blockquote footer{margin-top:18px;color:var(--muted);font-size:.95rem}
 
 @media(prefers-reduced-motion:reduce){.work-bento .proj,.work-bento .shot img{transition:none!important;transform:none!important}}
 </style>
-<link rel="stylesheet" href="/mj-hero-carousel.css?v=3">
+<link rel="stylesheet" href="/mj-hero-carousel.css?v=7">
+<link rel="stylesheet" href="/mj-media.css?v=1">
 <style id="mj-header-brand-style">.top nav .mj-header-brand{display:inline-flex;align-items:center;gap:9px;white-space:nowrap;flex-shrink:0;color:#000}.mj-header-brand img{width:38px;height:38px;object-fit:contain;display:block;flex:none}.mj-header-brand span{font-weight:800;letter-spacing:-.045em}@media(max-width:700px){.top nav .mj-header-brand{gap:6px;font-size:clamp(.78rem,3.1vw,1rem)}.mj-header-brand img{width:30px;height:30px}}</style>
 </head>
 <body>
@@ -464,7 +480,7 @@ blockquote footer{margin-top:18px;color:var(--muted);font-size:.95rem}
 <div class="top" id="top">
   <nav aria-label="Main">
     <div class="wrap">
-      <a class="logo mj-header-brand" href="#top" aria-label="MJ Web Design — Home"><img src="/favicon-192x192.png" alt="" width="38" height="38" decoding="async"><span>Web Design</span></a>
+      <a class="logo mj-header-brand" href="#top" aria-label="MJ Web Designs — Home"><img src="/favicon-192x192.png" alt="" width="38" height="38" decoding="async"><span>Web Designs</span></a>
       <ul class="links">
         <li><a href="#services">Services</a></li>
         <li><a href="#work">Work</a></li>
@@ -476,60 +492,119 @@ blockquote footer{margin-top:18px;color:var(--muted);font-size:.95rem}
     </div>
   </nav>
   <div class="mj-hero-carousel" role="region" aria-label="Featured services"><div class="mj-hero-track" id="mj-hero-track" tabindex="0"><header class="hero">
-    <div class="wrap">
-      <h1 aria-label="More than just design.">More than just <em>design.</em></h1>
-      
-      <div class="cta">
-        <a class="btn blue" href="#work">Our work</a>
-        <a class="btn" href="#contact">Let’s talk</a>
+    <div class="wrap hero-layout">
+      <div class="hero-copy">
+        <h1 aria-label="More than just design.">More than just <em>design.</em></h1>
+        <div class="cta">
+          <a class="btn blue" href="#work">Our work</a>
+          <a class="btn" href="#contact">Let’s talk</a>
+        </div>
+      </div>
+      <div class="mj-hero-deck" data-hero-deck aria-label="MJ Web Designs capabilities">
+        <div class="mj-deck-stage">
+          <article class="mj-deck-card mj-card-design" data-pos="0" aria-hidden="false">
+            <div class="mj-deck-bar"><span class="mj-deck-dots" aria-hidden="true"><i></i><i></i><i></i></span><span class="mj-deck-domain">01 / DESIGN SYSTEM</span></div>
+            <div class="mj-card-canvas">
+              <div class="mj-ui-wire">
+                <div class="mj-ui-hero"><span></span><i></i></div>
+                <div class="mj-ui-cols"><b></b><b></b><b></b></div>
+                <span class="mj-ui-cursor" aria-hidden="true">➜</span>
+              </div>
+              <span class="mj-card-pill">PIXEL-SHARP UI</span>
+            </div>
+            <div class="mj-deck-foot"><strong>Custom Brand &amp; UI</strong><span class="mj-card-tag">FIGMA → WEB</span></div>
+          </article>
+          <article class="mj-deck-card mj-card-code" data-pos="1" aria-hidden="true">
+            <div class="mj-deck-bar"><span class="mj-deck-dots" aria-hidden="true"><i></i><i></i><i></i></span><span class="mj-deck-domain">02 / ENGINEERING</span></div>
+            <div class="mj-card-canvas">
+              <div class="mj-code-lines" aria-hidden="true">
+                <span style="--w:78%"></span>
+                <span style="--w:54%"></span>
+                <span style="--w:88%"></span>
+                <span style="--w:64%"></span>
+              </div>
+              <div class="mj-code-badges"><span class="mj-live-dot">LIVE</span><span class="mj-score-pill">100 SPEED</span></div>
+            </div>
+            <div class="mj-deck-foot"><strong>Fast, Mobile-First Code</strong><span class="mj-card-tag">ZERO BLOAT</span></div>
+          </article>
+          <article class="mj-deck-card mj-card-auto" data-pos="2" aria-hidden="true">
+            <div class="mj-deck-bar"><span class="mj-deck-dots" aria-hidden="true"><i></i><i></i><i></i></span><span class="mj-deck-domain">03 / AI &amp; AUTOMATION</span></div>
+            <div class="mj-card-canvas">
+              <div class="mj-flow" aria-hidden="true">
+                <div class="mj-node">LEAD</div>
+                <div class="mj-wire"><i></i></div>
+                <div class="mj-node hi">AI BOT</div>
+                <div class="mj-wire"><i></i></div>
+                <div class="mj-node">CRM</div>
+              </div>
+              <span class="mj-card-pill">24/7 WORKFLOWS</span>
+            </div>
+            <div class="mj-deck-foot"><strong>WhatsApp &amp; AI Systems</strong><span class="mj-card-tag">AUTO-SYNC</span></div>
+          </article>
+          <article class="mj-deck-card mj-card-growth" data-pos="3" aria-hidden="true">
+            <div class="mj-deck-bar"><span class="mj-deck-dots" aria-hidden="true"><i></i><i></i><i></i></span><span class="mj-deck-domain">04 / SEO &amp; GROWTH</span></div>
+            <div class="mj-card-canvas">
+              <div class="mj-bars" aria-hidden="true">
+                <i style="--h:34%"></i>
+                <i style="--h:52%"></i>
+                <i style="--h:68%"></i>
+                <i style="--h:94%"></i>
+              </div>
+              <span class="mj-card-pill">↑ RANK &amp; CONVERT</span>
+            </div>
+            <div class="mj-deck-foot"><strong>Built to Bring Leads</strong><span class="mj-card-tag">GOOGLE SEO</span></div>
+          </article>
+        </div>
+        <div class="mj-deck-meta"><span data-deck-count>01 / 04</span><button type="button" class="mj-deck-next" data-deck-next>Next card <span aria-hidden="true">→</span></button></div>
       </div>
     </div>
-  </header><section class="mj-hero-card mj-hero-website" aria-label="02 / WEBSITE DEVELOPMENT"><div class="wrap mj-hero-layout"><div class="mj-hero-copy"><p class="mj-hero-label">02 / WEBSITE DEVELOPMENT</p><h2>Built for <em>business.</em></h2><a class="btn" href="/services/website-design/">Explore websites <span aria-hidden="true">↗</span></a></div><div class="mj-hero-art" data-scene="website" aria-hidden="true"><div class="mj-hero-fallback"><div class="mj-hero-shape"><span></span><i></i></div></div></div></div></section><section class="mj-hero-card mj-hero-automation" aria-label="03 / SOFTWARE &amp; AUTOMATION"><div class="wrap mj-hero-layout"><div class="mj-hero-copy"><p class="mj-hero-label">03 / SOFTWARE &amp; AUTOMATION</p><h2>Work <em>smarter.</em></h2><a class="btn" href="/services/business-software-automation/">Explore solutions <span aria-hidden="true">↗</span></a></div><div class="mj-hero-art" data-scene="automation" aria-hidden="true"><div class="mj-hero-fallback"><div class="mj-hero-shape"><b></b><b></b><b></b></div></div></div></div></section><section class="mj-hero-card mj-hero-marketing" aria-label="04 / DIGITAL MARKETING"><div class="wrap mj-hero-layout"><div class="mj-hero-copy"><p class="mj-hero-label">04 / DIGITAL MARKETING</p><h2>Make your brand <em>seen.</em></h2><a class="btn" href="/services/seo-digital-marketing/">Explore marketing <span aria-hidden="true">↗</span></a></div><div class="mj-hero-art" data-scene="marketing" aria-hidden="true"><div class="mj-hero-fallback"><div class="mj-hero-shape"><svg viewBox="0 0 320 220" width="100%" height="100%" aria-hidden="true"><g transform="translate(18 12) rotate(-12 145 100)" stroke="#111" stroke-width="5" stroke-linejoin="round"><path d="M66 122L84 187H118L105 119Z" fill="#1F3BFF"/><path d="M41 76H79V132H41Q28 104 41 76Z" fill="#1F3BFF"/><path d="M76 78L204 31V176L76 130Z" fill="#FFD60A"/><ellipse cx="204" cy="103.5" rx="24" ry="72.5" fill="#1F3BFF"/><ellipse cx="204" cy="103.5" rx="15" ry="54" fill="#111"/><path d="M91 85L179 54" stroke="#fff" stroke-width="7" stroke-linecap="round"/><g stroke-linecap="square" stroke-width="9"><path d="M246 59L271 40M254 103H289M246 147L271 166" stroke="#FFD60A"/></g></g></svg></div></div></div></div></section></div><div class="wrap mj-hero-controls" hidden><div class="mj-hero-dots" role="group" aria-label="Choose hero banner"><button type="button" aria-label="Show Introduction" aria-controls="mj-hero-track" aria-current="true"><span></span></button><button type="button" aria-label="Show Website development" aria-controls="mj-hero-track" ><span></span></button><button type="button" aria-label="Show Software and automation" aria-controls="mj-hero-track" ><span></span></button><button type="button" aria-label="Show Digital marketing" aria-controls="mj-hero-track" ><span></span></button></div><span class="mj-hero-count" aria-hidden="true">01 / 04</span><div class="mj-hero-arrows"><button type="button" aria-label="Previous banner" disabled>←</button><button type="button" aria-label="Next banner">→</button></div></div></div>
+  </header><section class="mj-hero-card mj-hero-website" aria-label="02 / WEBSITE DEVELOPMENT"><div class="wrap mj-hero-layout"><div class="mj-hero-copy"><p class="mj-hero-label">02 / WEBSITE DEVELOPMENT</p><h2>Built for<br><em>business.</em></h2><a class="btn" href="/services/website-design/">Explore websites <span aria-hidden="true">→</span></a></div><div class="mj-figma-art mj-art-web" aria-hidden="true"><div class="mj-f-browser"><div class="mj-f-bbar"><i></i><i></i><i></i></div><div class="mj-f-bscreen"><div class="mj-f-hero"></div><div class="mj-f-lines"><span></span><span></span><span></span><span></span></div></div></div><div class="mj-f-phone"><div class="mj-f-pscreen"></div><div class="mj-f-pbtn"></div></div></div></div></section><section class="mj-hero-card mj-hero-automation" aria-label="03 / SOFTWARE &amp; AUTOMATION"><div class="wrap mj-hero-layout"><div class="mj-hero-copy"><p class="mj-hero-label">03 / SOFTWARE &amp; AUTOMATION</p><h2>Work<br><em>smarter.</em></h2><a class="btn" href="/services/business-software-automation/">Explore solutions <span aria-hidden="true">→</span></a></div><div class="mj-figma-art mj-art-auto" aria-hidden="true"><span class="mj-f-conn mj-f-c1"></span><span class="mj-f-conn mj-f-c2"></span><div class="mj-f-node mj-f-n1"><strong>LEAD</strong><span>WhatsApp</span></div><div class="mj-f-node mj-f-n2"><strong>AI BOT</strong><span>24/7 Sync</span></div><div class="mj-f-node mj-f-n3"><strong>CRM</strong><span>Auto-Bill</span></div></div></div></section><section class="mj-hero-card mj-hero-marketing" aria-label="04 / DIGITAL MARKETING"><div class="wrap mj-hero-layout"><div class="mj-hero-copy"><p class="mj-hero-label">04 / DIGITAL MARKETING</p><h2>Make your<br><em>brand seen.</em></h2><a class="btn" href="/services/seo-digital-marketing/">Explore marketing <span aria-hidden="true">→</span></a></div><div class="mj-figma-art mj-art-mkt" aria-hidden="true"><svg class="mj-f-mega" viewBox="0 0 320 220" width="400" height="275" aria-hidden="true"><g transform="translate(18 12) rotate(-12 145 100)" stroke="#000" stroke-width="5" stroke-linejoin="round"><path d="M66 122L84 187H118L105 119Z" fill="#1F3BFF"/><path d="M41 76H79V132H41Q28 104 41 76Z" fill="#1F3BFF"/><path d="M76 78L204 31V176L76 130Z" fill="#FFD60A"/><ellipse cx="204" cy="103.5" rx="24" ry="72.5" fill="#1F3BFF"/><ellipse cx="204" cy="103.5" rx="15" ry="54" fill="#111"/><path d="M91 85L179 54" stroke="#fff" stroke-width="7" stroke-linecap="round"/><g class="mj-f-rays" stroke-linecap="square" stroke-width="9"><path d="M246 59L271 40M254 103H289M246 147L271 166" stroke="#FFD60A"/></g></g></svg></div></div></section></div><div class="wrap mj-hero-controls" hidden><div class="mj-hero-dots" role="group" aria-label="Choose hero banner"><button type="button" aria-label="Show Introduction" aria-controls="mj-hero-track" aria-current="true"><span></span></button><button type="button" aria-label="Show Website development" aria-controls="mj-hero-track" ><span></span></button><button type="button" aria-label="Show Software and automation" aria-controls="mj-hero-track" ><span></span></button><button type="button" aria-label="Show Digital marketing" aria-controls="mj-hero-track" ><span></span></button></div><span class="mj-hero-count" aria-hidden="true">01 / 04</span><div class="mj-hero-arrows"><button type="button" class="mj-hero-toggle" aria-label="Pause automatic slides" data-state="playing" hidden><span aria-hidden="true"></span></button><button type="button" class="mj-hero-prev" aria-label="Previous banner" disabled>←</button><button type="button" class="mj-hero-next" aria-label="Next banner">→</button></div></div></div>
   <div class="tick" aria-hidden="true"><div>
-    <span>Websites</span><span>E-commerce</span><span>Brand identity</span><span>Creative</span><span>Brand films</span><span>Marketing</span>
-    <span>Websites</span><span>E-commerce</span><span>Brand identity</span><span>Creative</span><span>Brand films</span><span>Marketing</span>
+    <span>Websites</span><span>E-commerce</span><span>Software &amp; Automation</span><span>Brand identity</span><span>Creative</span><span>Brand films</span><span>SEO &amp; Marketing</span>
+    <span>Websites</span><span>E-commerce</span><span>Software &amp; Automation</span><span>Brand identity</span><span>Creative</span><span>Brand films</span><span>SEO &amp; Marketing</span>
   </div></div>
 </div>
 
 <section id="services">
   <div class="wrap">
-    <h2>What we build</h2><p style="margin:12px 0 20px"><a href="/college-project-guidance/">College project guidance</a> · <a href="/services/website-maintenance/">Website maintenance</a> · <a href="/services/ai-chatbot-development/">AI chatbot development</a> · <a href="/services/whatsapp-automation/">WhatsApp automation</a></p>
-    <p class="svc-lead">Website development, business software and digital marketing for businesses in Dharmapuri and across Tamil Nadu.</p>
+    <h2>What we build</h2>
+    <p class="svc-lead">Website design, online stores, business software and Google SEO built to help businesses grow in Dharmapuri and across Tamil Nadu.</p>
+    <nav class="svc-pills" aria-label="Specialist services"><a href="/college-project-guidance/">College project guidance</a><a href="/services/website-maintenance/">Website maintenance</a><a href="/services/ai-chatbot-development/">AI chatbot development</a><a href="/services/whatsapp-automation/">WhatsApp automation</a></nav>
     <div class="stack">
       <article class="sv c1" style="--i:0">
         <div class="sv-n">01</div>
-        <div><h3>Websites</h3><p>Fast, responsive sites designed around what visitors came to do.</p><ul class="sv-tags"><li>Business sites</li><li>Portfolios</li><li>Landing pages</li></ul><a class="service-more" href="/services/website-design/">Explore service <span aria-hidden="true">→</span></a></div>
-        <svg class="sv-ic" viewBox="0 0 120 120" fill="none" stroke="currentColor" stroke-width="6" stroke-linecap="square" aria-hidden="true"><rect x="12" y="20" width="96" height="80"/><path d="M12 42H108M28 62H68M28 78H92"/></svg>
+        <div><h3>Websites</h3><p>Fast, mobile-friendly business websites designed to earn customer trust, rank well on Google and bring in enquiries.</p><ul class="sv-tags"><li>Business websites</li><li>Portfolios</li><li>Landing pages</li></ul><a class="service-more" href="/services/website-design/">Explore service <span aria-hidden="true">→</span></a></div>
+        <figure class="mj-media sv-media"><img src="/media/services/websites-800.webp" srcset="/media/services/websites-800.webp 800w, /media/services/websites-1600.webp 1344w" sizes="(max-width:900px) 92vw, 30vw" width="1344" height="756" alt="Illustration of a responsive business website on a laptop and phone" loading="lazy" decoding="async"></figure>
       </article>
       <article class="sv c2" style="--i:1">
         <div class="sv-n">02</div>
-        <div><h3>E-commerce</h3><p>Online stores that make it easy to browse, pay and come back.</p><ul class="sv-tags"><li>Product pages</li><li>Cart and checkout</li><li>Order management</li></ul><a class="service-more" href="/services/ecommerce/">Explore service <span aria-hidden="true">→</span></a></div>
-        <svg class="sv-ic" viewBox="0 0 120 120" fill="none" stroke="currentColor" stroke-width="6" stroke-linecap="square" aria-hidden="true"><path d="M26 40H94L102 100H18Z"/><path d="M44 52V34A16 16 0 0 1 76 34V52"/></svg>
+        <div><h3>E-commerce</h3><p>Easy-to-use online stores with clear product catalogues, secure UPI and card checkout, and simple order management.</p><ul class="sv-tags"><li>Product catalogues</li><li>Cart &amp; checkout</li><li>Order workflows</li></ul><a class="service-more" href="/services/ecommerce/">Explore service <span aria-hidden="true">→</span></a></div>
+        <figure class="mj-media sv-media"><img src="/media/services/ecommerce-800.webp" srcset="/media/services/ecommerce-800.webp 800w, /media/services/ecommerce-1600.webp 1344w" sizes="(max-width:900px) 92vw, 30vw" width="1344" height="756" alt="Illustration of an online store with shopping bag, cart and product grid" loading="lazy" decoding="async"></figure>
       </article>
       <article class="sv c3" style="--i:2">
         <div class="sv-n">03</div>
-        <div><h3>Business Software &amp; Automation</h3><p>Practical software that helps shops and businesses manage daily operations, reduce manual work and stay organised.</p><ul class="sv-tags"><li>Smart Billing</li><li>Inventory</li><li>Business management</li></ul><a class="service-more" href="/services/business-software-automation/">Explore service <span aria-hidden="true">→</span></a></div>
-        <svg class="sv-ic" viewBox="0 0 120 120" fill="none" stroke="currentColor" stroke-width="6" stroke-linecap="square" aria-hidden="true"><rect x="12" y="18" width="96" height="84"/><path d="M12 42H108M30 62H54M30 80H72M82 62H92M82 80H92"/></svg>
+        <div><h3>Business Software &amp; Automation</h3><p>Practical billing, inventory and workflow software that saves time, reduces manual work and keeps daily business organised.</p><ul class="sv-tags"><li>Smart billing</li><li>Inventory control</li><li>Workflow automation</li></ul><a class="service-more" href="/services/business-software-automation/">Explore service <span aria-hidden="true">→</span></a></div>
+        <figure class="mj-media sv-media"><img src="/media/services/business-software-800.webp" srcset="/media/services/business-software-800.webp 800w, /media/services/business-software-1600.webp 1344w" sizes="(max-width:900px) 92vw, 30vw" width="1344" height="756" alt="Illustration of a business dashboard, billing printer and gears" loading="lazy" decoding="async"></figure>
       </article>
       <article class="sv c4" style="--i:3">
         <div class="sv-n">04</div>
-        <div><h3>Brand identity</h3><p>Logo, colors and type that look like you everywhere.</p><ul class="sv-tags"><li>Logo</li><li>Colors</li><li>Fonts</li></ul><a class="service-more" href="/services/brand-identity/">Explore service <span aria-hidden="true">→</span></a></div>
-        <svg class="sv-ic" viewBox="0 0 120 120" fill="none" stroke="currentColor" stroke-width="6" stroke-linecap="square" aria-hidden="true"><circle cx="44" cy="60" r="30"/><rect x="56" y="32" width="52" height="52"/></svg>
+        <div><h3>Brand identity</h3><p>Memorable logos, brand colours and font systems that keep your business looking professional across digital and print.</p><ul class="sv-tags"><li>Logo systems</li><li>Colour palettes</li><li>Typography</li></ul><a class="service-more" href="/services/brand-identity/">Explore service <span aria-hidden="true">→</span></a></div>
+        <figure class="mj-media sv-media"><img src="/media/services/brand-identity-800.webp" srcset="/media/services/brand-identity-800.webp 800w, /media/services/brand-identity-1600.webp 1344w" sizes="(max-width:900px) 92vw, 30vw" width="1344" height="756" alt="Illustration of a brand board with logo shapes and colour swatches" loading="lazy" decoding="async"></figure>
       </article>
       <article class="sv c5" style="--i:4">
         <div class="sv-n">05</div>
-        <div><h3>Creative</h3><p>Social posts, banners and print pieces that match your site.</p><ul class="sv-tags"><li>Social posts</li><li>Banners</li><li>Print pieces</li></ul><a class="service-more" href="/services/creative-design/">Explore service <span aria-hidden="true">→</span></a></div>
-        <svg class="sv-ic" viewBox="0 0 120 120" fill="none" stroke="currentColor" stroke-width="6" stroke-linejoin="miter" aria-hidden="true"><path d="M60 10L72 44H108L78 66L90 102L60 80L30 102L42 66L12 44H48Z"/></svg>
+        <div><h3>Creative</h3><p>Clean social media graphics, ad banners and print materials designed to match your brand and stand out clearly.</p><ul class="sv-tags"><li>Social creatives</li><li>Campaign banners</li><li>Print collateral</li></ul><a class="service-more" href="/services/creative-design/">Explore service <span aria-hidden="true">→</span></a></div>
+        <figure class="mj-media sv-media"><img src="/media/services/creative-800.webp" srcset="/media/services/creative-800.webp 800w, /media/services/creative-1600.webp 1344w" sizes="(max-width:900px) 92vw, 30vw" width="1344" height="756" alt="Illustration of social media posts, a banner and a paintbrush" loading="lazy" decoding="async"></figure>
       </article>
       <article class="sv c6" style="--i:5">
         <div class="sv-n">06</div>
-        <div><h3>Brand films</h3><p>Short videos that show your story, product and people.</p><ul class="sv-tags"><li>Short videos</li><li>Product videos</li><li>Story films</li></ul><a class="service-more" href="/services/brand-films/">Explore service <span aria-hidden="true">→</span></a></div>
-        <svg class="sv-ic" viewBox="0 0 120 120" fill="none" stroke="currentColor" stroke-width="6" stroke-linecap="square" aria-hidden="true"><rect x="10" y="26" width="100" height="68"/><path d="M50 44L78 60L50 76Z" fill="currentColor"/></svg>
+        <div><h3>Brand films</h3><p>Engaging brand videos, product showcases and social reels created to share your story clearly with customers.</p><ul class="sv-tags"><li>Social reels</li><li>Product showcases</li><li>Story films</li></ul><a class="service-more" href="/services/brand-films/">Explore service <span aria-hidden="true">→</span></a></div>
+        <figure class="mj-media sv-media is-film"><img src="/media/services/brand-films-800.webp" srcset="/media/services/brand-films-800.webp 800w, /media/services/brand-films-1600.webp 1344w" sizes="(max-width:900px) 92vw, 30vw" width="1344" height="756" alt="Illustration of a video camera, clapperboard and film strip" loading="lazy" decoding="async"></figure>
       </article>
       <article class="sv c7" style="--i:6">
         <div class="sv-n">07</div>
-        <div><h3>Marketing</h3><p>SEO, social media and paid advertising campaigns that help your business reach the right customers.</p><ul class="sv-tags"><li>SEO</li><li>Meta Ads</li><li>Google Ads</li></ul><a class="service-more" href="/services/seo-digital-marketing/">Explore service <span aria-hidden="true">→</span></a></div>
-        <svg class="sv-ic" viewBox="0 0 120 120" fill="none" stroke="currentColor" stroke-width="6" stroke-linecap="square" aria-hidden="true"><path d="M16 104H104M28 104V76M52 104V60M76 104V44"/><path d="M20 52L50 30L72 40L100 14M82 14H100V32"/></svg>
+        <div><h3>Marketing</h3><p>Google SEO, local search setup and targeted Google and Meta ad campaigns that help nearby customers find your business.</p><ul class="sv-tags"><li>SEO</li><li>Meta Ads</li><li>Google Ads</li></ul><a class="service-more" href="/services/seo-digital-marketing/">Explore service <span aria-hidden="true">→</span></a></div>
+        <figure class="mj-media sv-media"><img src="/media/services/marketing-800.webp" srcset="/media/services/marketing-800.webp 800w, /media/services/marketing-1600.webp 1344w" sizes="(max-width:900px) 92vw, 30vw" width="1344" height="756" alt="Illustration of a megaphone, growth chart and target" loading="lazy" decoding="async"></figure>
       </article>
     </div>
   </div>
@@ -537,78 +612,89 @@ blockquote footer{margin-top:18px;color:var(--muted);font-size:.95rem}
 
 <section class="work work-bento" id="work" aria-labelledby="work-title"><div class="wrap"><div class="bento-head"><p class="bento-kicker">OUR WORK <span>/ 01 — 05</span></p><h2 id="work-title">Selected <em>projects.</em></h2><p class="bento-intro">Real businesses. Thoughtful design. Digital experiences.</p></div><p class="bento-swipe-hint" id="bento-swipe-hint">Swipe to explore <span aria-hidden="true">↔</span></p><div class="bento-grid" id="bento-project-track"><article class="proj bento-telecom">
       <div class="shot">
-        <!-- srirambroadband.com sends X-Frame-Options: SAMEORIGIN, so browsers refuse to embed it.
-             Showing a 1280x800 screenshot (sriram-broadband.jpg) instead so the card still displays the site. -->
-        <img src="sriram-broadband.jpg" alt="Sriram Broadband website screenshot" width="1280" height="800" loading="lazy" decoding="async">
+        <img src="/media/projects/sriram-broadband-800.webp" srcset="/media/projects/sriram-broadband-800.webp 800w, /media/projects/sriram-broadband-1600.webp 1280w" sizes="(max-width:850px) 92vw, 50vw" alt="Sriram Broadband website screenshot" width="1280" height="800" loading="lazy" decoding="async">
         <a class="cover" href="https://www.srirambroadband.com/" target="_blank" rel="noopener noreferrer" aria-label="Visit the Sriram Broadband website"></a>
-        <span class="domain">srirambroadband.com</span>
       </div>
-      <div class="info">
-        <p class="tag">Telecom / Broadband</p>
-        <h3>Sriram Broadband</h3>
-        
-        <div class="bento-actions"><a class="case-link" href="/projects/sriram-broadband/">Case study <span aria-hidden="true">→</span></a><a class="btn" href="https://www.srirambroadband.com/" target="_blank" rel="noopener noreferrer">Visit site <span aria-hidden="true">↗</span></a></div>
-      </div>
-      </article>
+    </article>
 <article class="proj bento-menswear">
       <div class="shot">
-        <iframe data-src="https://www.spidyclothing.com" title="Spidy Clothing website preview" tabindex="-1" aria-hidden="true"></iframe><div class="bento-brand-art" aria-hidden="true"><span>02 / MENSWEAR</span><strong>SPIDY</strong><small>WEBSITE PREVIEW</small></div>
+        <img src="/media/projects/spidy-clothing-800.webp" srcset="/media/projects/spidy-clothing-800.webp 800w, /media/projects/spidy-clothing-1600.webp 1280w" sizes="(max-width:850px) 92vw, 50vw" alt="Spidy Clothing website screenshot" width="1280" height="800" loading="lazy" decoding="async">
         <a class="cover" href="https://www.spidyclothing.com" target="_blank" rel="noopener noreferrer" aria-label="Visit the Spidy Clothing website"></a>
-        <span class="domain">spidyclothing.com</span>
       </div>
-      <div class="info">
-        <p class="tag">Men’s fashion / E-commerce</p>
-        <h3>Spidy Clothing</h3>
-        
-        <div class="bento-actions"><a class="case-link" href="/projects/spidy-clothing/">Case study <span aria-hidden="true">→</span></a><a class="btn" href="https://www.spidyclothing.com" target="_blank" rel="noopener noreferrer">Visit site <span aria-hidden="true">↗</span></a></div>
-      </div>
-      </article>
+    </article>
 <article class="proj bento-fashion">
       <div class="shot">
-        <!-- ayli.in is currently offline (Vercel: DEPLOYMENT_DISABLED) and its config sends
-             X-Frame-Options: DENY, so it can never be embedded. Showing a saved screenshot instead. -->
-        <img src="ayli.jpg" alt="AYLI women’s fashion website screenshot" width="1280" height="800" loading="lazy" decoding="async">
+        <img src="/media/projects/ayli-800.webp" srcset="/media/projects/ayli-800.webp 800w, /media/projects/ayli-1600.webp 1280w" sizes="(max-width:850px) 92vw, 50vw" alt="AYLI women’s fashion website screenshot" width="1280" height="800" loading="lazy" decoding="async">
         <a class="cover" href="https://ayli.in/" target="_blank" rel="noopener noreferrer" aria-label="Visit the AYLI website"></a>
-        <span class="domain">ayli.in</span>
       </div>
-      <div class="info">
-        <p class="tag">Women’s fashion / E-commerce</p>
-        <h3>AYLI</h3>
-        
-        <div class="bento-actions"><a class="case-link" href="/projects/ayli-womens-fashion/">Case study <span aria-hidden="true">→</span></a><a class="btn" href="https://ayli.in/" target="_blank" rel="noopener noreferrer">Visit site <span aria-hidden="true">↗</span></a></div>
-      </div>
-      </article>
+    </article>
 <article class="proj bento-food">
       <div class="shot">
-        <iframe data-src="https://www.uganfoods.com" title="Ugan Foods website preview" tabindex="-1" aria-hidden="true"></iframe><div class="bento-brand-art" aria-hidden="true"><span>04 / FOOD BRAND</span><strong>UGAN</strong><small>WEBSITE PREVIEW</small></div>
+        <img src="/media/projects/ugan-foods-800.webp" srcset="/media/projects/ugan-foods-800.webp 800w, /media/projects/ugan-foods-1600.webp 1280w" sizes="(max-width:850px) 92vw, 50vw" alt="Ugan Foods website screenshot" width="1280" height="800" loading="lazy" decoding="async">
         <a class="cover" href="https://www.uganfoods.com" target="_blank" rel="noopener noreferrer" aria-label="Visit the Ugan Foods website"></a>
-        <span class="domain">uganfoods.com</span>
       </div>
-      <div class="info">
-        <p class="tag">Food / Brand website</p>
-        <h3>Ugan Foods</h3>
-        
-        <div class="bento-actions"><a class="case-link" href="/projects/ugan-foods/">Case study <span aria-hidden="true">→</span></a><a class="btn" href="https://www.uganfoods.com" target="_blank" rel="noopener noreferrer">Visit site <span aria-hidden="true">↗</span></a></div>
-      </div>
-      </article>
+    </article>
 <article class="proj bento-trade">
       <div class="shot">
-        <div class="tm-preview" role="img" aria-label="TM International Tradeline, spices and fresh produce export website project">
-          <span class="tm-preview-kicker">INDIAN EXPORT TRADE</span>
-          <strong>TM<br>INTERNATIONAL</strong>
-          <span class="tm-preview-sub">SPICES <i>+</i> FRESH PRODUCE</span>
-          <span class="tm-preview-foot">DHARMAPURI · TAMIL NADU</span>
-        </div>
+        <img src="/media/projects/tm-international-tradeline-800.webp" srcset="/media/projects/tm-international-tradeline-800.webp 800w, /media/projects/tm-international-tradeline-1600.webp 1280w" sizes="(max-width:850px) 92vw, 50vw" alt="TM International Tradeline website screenshot" width="1280" height="800" loading="lazy" decoding="async">
         <a class="cover" href="https://www.tmtradeline.in/" target="_blank" rel="noopener noreferrer" aria-label="Visit the TM International Tradeline website"></a>
-        <span class="domain">tmtradeline.in</span>
       </div>
-      <div class="info">
-        <p class="tag">Export trade / Corporate</p>
-        <h3>TM International Tradeline</h3>
-        
-        <div class="bento-actions"><a class="case-link" href="/projects/tm-international-tradeline/">Case study <span aria-hidden="true">→</span></a><a class="btn" href="https://www.tmtradeline.in/" target="_blank" rel="noopener noreferrer">Visit site <span aria-hidden="true">↗</span></a></div>
+    </article></div><div class="bento-mobile-controls" hidden><div class="bento-dots" role="group" aria-label="Choose project"><button type="button" class="bento-dot" data-project="0" aria-label="Show Sriram Broadband" aria-controls="bento-project-track" aria-current="true"><span aria-hidden="true"></span></button><button type="button" class="bento-dot" data-project="1" aria-label="Show Spidy Clothing" aria-controls="bento-project-track"><span aria-hidden="true"></span></button><button type="button" class="bento-dot" data-project="2" aria-label="Show AYLI" aria-controls="bento-project-track"><span aria-hidden="true"></span></button><button type="button" class="bento-dot" data-project="3" aria-label="Show Ugan Foods" aria-controls="bento-project-track"><span aria-hidden="true"></span></button><button type="button" class="bento-dot" data-project="4" aria-label="Show TM International Tradeline" aria-controls="bento-project-track"><span aria-hidden="true"></span></button></div><span class="bento-count" aria-hidden="true">01 / 05</span></div></div></section>
+<section class="showreel" id="showreel" aria-labelledby="showreel-title">
+  <div class="wrap">
+    <div class="showreel-head">
+      <h2 id="showreel-title">Our work <em>in motion.</em></h2>
+      <p class="showreel-intro">Explore the five digital pillars behind every project—from fast mobile websites and online stores to custom business software, Google &amp; Meta ads and search growth.</p>
+      <div class="showreel-chapters" role="tablist" aria-label="Our work in motion chapters">
+        <button type="button" class="showreel-chip is-active" role="tab" aria-selected="true" data-reel-goto="0"><b>01</b> Web Interfaces</button>
+        <button type="button" class="showreel-chip" role="tab" aria-selected="false" data-reel-goto="1"><b>02</b> Online Stores</button>
+        <button type="button" class="showreel-chip" role="tab" aria-selected="false" data-reel-goto="2"><b>03</b> Software &amp; AI</button>
+        <button type="button" class="showreel-chip" role="tab" aria-selected="false" data-reel-goto="3"><b>04</b> Google &amp; Meta Ads</button>
+        <button type="button" class="showreel-chip" role="tab" aria-selected="false" data-reel-goto="4"><b>05</b> Search &amp; Growth</button>
       </div>
-      </article></div><div class="bento-mobile-controls" hidden><div class="bento-dots" role="group" aria-label="Choose project"><button type="button" class="bento-dot" data-project="0" aria-label="Show Sriram Broadband" aria-controls="bento-project-track" aria-current="true"><span aria-hidden="true"></span></button><button type="button" class="bento-dot" data-project="1" aria-label="Show Spidy Clothing" aria-controls="bento-project-track"><span aria-hidden="true"></span></button><button type="button" class="bento-dot" data-project="2" aria-label="Show AYLI" aria-controls="bento-project-track"><span aria-hidden="true"></span></button><button type="button" class="bento-dot" data-project="3" aria-label="Show Ugan Foods" aria-controls="bento-project-track"><span aria-hidden="true"></span></button><button type="button" class="bento-dot" data-project="4" aria-label="Show TM International Tradeline" aria-controls="bento-project-track"><span aria-hidden="true"></span></button></div><span class="bento-count" aria-hidden="true">01 / 05</span></div></div></section>
+      <div class="showreel-actions">
+        <button type="button" class="btn showreel-play" data-mj-lightbox="showreel-lightbox"><span aria-hidden="true">▶</span> Fullscreen view</button>
+        <a class="btn showreel-cta-link" href="#contact">Start a project →</a>
+      </div>
+    </div>
+    <div class="showreel-stage" data-reel>
+      <div class="showreel-fallback"><img src="/media/showreel/interface-architecture-800.webp" width="800" height="500" alt="3D showcase of interactive desktop and mobile website interfaces" loading="lazy" decoding="async"><img src="/media/showreel/commerce-motion-800.webp" width="800" height="500" alt="3D showcase of mobile e-commerce storefront and checkout" loading="lazy" decoding="async"><img src="/media/showreel/intelligent-systems-800.webp" width="800" height="500" alt="3D showcase of custom business software dashboards and AI workflows" loading="lazy" decoding="async"></div>
+      <div class="showreel-hud">
+        <div class="showreel-caption">
+          <span class="showreel-step" data-reel-step>01 / 05</span>
+          <div class="showreel-meta">
+            <strong data-reel-name>Interactive Web Experiences</strong>
+            <small data-reel-sub>Fast, mobile-friendly websites built to turn visits into enquiries</small>
+          </div>
+        </div>
+        <div class="showreel-nav" aria-label="Browse chapters">
+          <button type="button" class="showreel-arrow" data-reel-step-dir="-1" aria-label="Previous chapter">←</button>
+          <button type="button" class="showreel-arrow" data-reel-step-dir="1" aria-label="Next chapter">→</button>
+        </div>
+      </div>
+    </div>
+  </div>
+  <div class="mj-lightbox" id="showreel-lightbox" role="dialog" aria-modal="true" aria-label="MJ Web Designs work in motion" tabindex="-1" hidden>
+    <div class="mj-lightbox-inner" data-reel-lightbox>
+      <div class="showreel-fallback"><img src="/media/showreel/interface-architecture-800.webp" width="800" height="500" alt="" loading="lazy" decoding="async"><img src="/media/showreel/commerce-motion-800.webp" width="800" height="500" alt="" loading="lazy" decoding="async"><img src="/media/showreel/intelligent-systems-800.webp" width="800" height="500" alt="" loading="lazy" decoding="async"><img src="/media/showreel/google-meta-ads-800.webp" width="800" height="500" alt="" loading="lazy" decoding="async"><img src="/media/showreel/search-momentum-800.webp" width="800" height="500" alt="" loading="lazy" decoding="async"></div>
+      <div class="showreel-hud">
+        <div class="showreel-caption">
+          <span class="showreel-step" data-reel-step>01 / 05</span>
+          <div class="showreel-meta">
+            <strong data-reel-name>Interactive Web Experiences</strong>
+            <small data-reel-sub>Fast, mobile-friendly websites built to turn visits into enquiries</small>
+          </div>
+        </div>
+        <div class="showreel-nav" aria-label="Browse chapters">
+          <button type="button" class="showreel-arrow" data-reel-step-dir="-1" aria-label="Previous chapter">←</button>
+          <button type="button" class="showreel-arrow" data-reel-step-dir="1" aria-label="Next chapter">→</button>
+        </div>
+      </div>
+      <button type="button" data-mj-close aria-label="Close showreel">×</button>
+    </div>
+  </div>
+</section>
+
 
 
 
@@ -650,14 +736,14 @@ blockquote footer{margin-top:18px;color:var(--muted);font-size:.95rem}
   <div class="wrap">
     <h2>Industries we serve</h2>
     <ul class="inds">
-      <li class="y"><svg viewBox="0 0 64 64" fill="none" stroke="currentColor" stroke-width="4" stroke-linejoin="miter" aria-hidden="true"><path d="M20 10L8 18L14 28L20 25V54H44V25L50 28L56 18L44 10C42 15 38 17 32 17C26 17 22 15 20 10Z"/></svg>Fashion and menswear</li>
-      <li><svg viewBox="0 0 64 64" fill="none" stroke="currentColor" stroke-width="4" stroke-linecap="square" aria-hidden="true"><path d="M8 30L32 10L56 30M14 26V54H50V26M26 54V38H38V54"/></svg>Real estate</li>
-      <li class="b"><svg viewBox="0 0 64 64" fill="none" stroke="currentColor" stroke-width="4" stroke-linecap="square" aria-hidden="true"><path d="M8 26C22 14 42 14 56 26M16 36C26 28 38 28 48 36M25 46C29 43 35 43 39 46M31 54H33"/></svg>Internet and telecom</li>
-      <li><svg viewBox="0 0 64 64" fill="none" stroke="currentColor" stroke-width="4" stroke-linecap="square" aria-hidden="true"><path d="M12 8V22C12 26 15 28 18 28S24 26 24 22V8M18 8V56M44 8C38 14 38 28 44 32V56M44 8V32"/></svg>Restaurants</li>
-      <li><svg viewBox="0 0 64 64" fill="none" stroke="currentColor" stroke-width="4" stroke-linecap="square" stroke-linejoin="miter" aria-hidden="true"><path d="M32 12L58 24L32 36L6 24ZM16 30V44C24 52 40 52 48 44V30M58 24V40"/></svg>Education</li>
-      <li class="y"><svg viewBox="0 0 64 64" fill="none" stroke="currentColor" stroke-width="4" stroke-linejoin="miter" aria-hidden="true"><path d="M24 10H40V24H54V40H40V54H24V40H10V24H24Z"/></svg>Healthcare</li>
-      <li><svg viewBox="0 0 64 64" fill="none" stroke="currentColor" stroke-width="4" stroke-linecap="square" stroke-linejoin="miter" aria-hidden="true"><path d="M8 24L12 10H52L56 24ZM12 24V54H52V24M26 54V38H38V54"/></svg>Local business</li>
-      <li class="b"><svg viewBox="0 0 64 64" fill="none" stroke="currentColor" stroke-width="4" stroke-linecap="square" aria-hidden="true"><path d="M32 8C21 8 15 16 15 24C15 31 20 35 22 40H42C44 35 49 31 49 24C49 16 43 8 32 8ZM24 46H40M27 52H37"/></svg>Startups</li>
+      <li class="y"><span class="ind-photo"><img src="/media/industries/fashion-800.webp" srcset="/media/industries/fashion-800.webp 800w, /media/industries/fashion-1600.webp 1344w" sizes="(max-width:900px) 46vw, 23vw" width="1344" height="756" alt="Folded shirts and a clothing rail in a menswear boutique" loading="lazy" decoding="async"></span><svg viewBox="0 0 64 64" fill="none" stroke="currentColor" stroke-width="4" stroke-linejoin="miter" aria-hidden="true"><path d="M20 10L8 18L14 28L20 25V54H44V25L50 28L56 18L44 10C42 15 38 17 32 17C26 17 22 15 20 10Z"/></svg>Fashion and menswear</li>
+      <li><span class="ind-photo"><img src="/media/industries/real-estate-800.webp" srcset="/media/industries/real-estate-800.webp 800w, /media/industries/real-estate-1600.webp 1344w" sizes="(max-width:900px) 46vw, 23vw" width="1344" height="756" alt="Modern apartment building with balconies at golden hour" loading="lazy" decoding="async"></span><svg viewBox="0 0 64 64" fill="none" stroke="currentColor" stroke-width="4" stroke-linecap="square" aria-hidden="true"><path d="M8 30L32 10L56 30M14 26V54H50V26M26 54V38H38V54"/></svg>Real estate</li>
+      <li class="b"><span class="ind-photo"><img src="/media/industries/telecom-800.webp" srcset="/media/industries/telecom-800.webp 800w, /media/industries/telecom-1600.webp 1344w" sizes="(max-width:900px) 46vw, 23vw" width="1344" height="756" alt="Technician plugging a fibre cable into a broadband router" loading="lazy" decoding="async"></span><svg viewBox="0 0 64 64" fill="none" stroke="currentColor" stroke-width="4" stroke-linecap="square" aria-hidden="true"><path d="M8 26C22 14 42 14 56 26M16 36C26 28 38 28 48 36M25 46C29 43 35 43 39 46M31 54H33"/></svg>Internet and telecom</li>
+      <li><span class="ind-photo"><img src="/media/industries/restaurants-800.webp" srcset="/media/industries/restaurants-800.webp 800w, /media/industries/restaurants-1600.webp 1344w" sizes="(max-width:900px) 46vw, 23vw" width="1344" height="756" alt="South Indian meal being served on a banana leaf" loading="lazy" decoding="async"></span><svg viewBox="0 0 64 64" fill="none" stroke="currentColor" stroke-width="4" stroke-linecap="square" aria-hidden="true"><path d="M12 8V22C12 26 15 28 18 28S24 26 24 22V8M18 8V56M44 8C38 14 38 28 44 32V56M44 8V32"/></svg>Restaurants</li>
+      <li><span class="ind-photo"><img src="/media/industries/education-800.webp" srcset="/media/industries/education-800.webp 800w, /media/industries/education-1600.webp 1344w" sizes="(max-width:900px) 46vw, 23vw" width="1344" height="756" alt="Student writing in a notebook at a classroom desk" loading="lazy" decoding="async"></span><svg viewBox="0 0 64 64" fill="none" stroke="currentColor" stroke-width="4" stroke-linecap="square" stroke-linejoin="miter" aria-hidden="true"><path d="M32 12L58 24L32 36L6 24ZM16 30V44C24 52 40 52 48 44V30M58 24V40"/></svg>Education</li>
+      <li class="y"><span class="ind-photo"><img src="/media/industries/healthcare-800.webp" srcset="/media/industries/healthcare-800.webp 800w, /media/industries/healthcare-1600.webp 1344w" sizes="(max-width:900px) 46vw, 23vw" width="1344" height="756" alt="Clinic counter with a stethoscope and a tablet" loading="lazy" decoding="async"></span><svg viewBox="0 0 64 64" fill="none" stroke="currentColor" stroke-width="4" stroke-linejoin="miter" aria-hidden="true"><path d="M24 10H40V24H54V40H40V54H24V40H10V24H24Z"/></svg>Healthcare</li>
+      <li><span class="ind-photo"><img src="/media/industries/local-business-800.webp" srcset="/media/industries/local-business-800.webp 800w, /media/industries/local-business-1600.webp 1344w" sizes="(max-width:900px) 46vw, 23vw" width="1344" height="756" alt="Shopkeeper handing over a paper bag at a neighbourhood store" loading="lazy" decoding="async"></span><svg viewBox="0 0 64 64" fill="none" stroke="currentColor" stroke-width="4" stroke-linecap="square" stroke-linejoin="miter" aria-hidden="true"><path d="M8 24L12 10H52L56 24ZM12 24V54H52V24M26 54V38H38V54"/></svg>Local business</li>
+      <li class="b"><span class="ind-photo"><img src="/media/industries/startups-800.webp" srcset="/media/industries/startups-800.webp 800w, /media/industries/startups-1600.webp 1344w" sizes="(max-width:900px) 46vw, 23vw" width="1344" height="756" alt="Team desk with laptops, blank sticky notes and coffee" loading="lazy" decoding="async"></span><svg viewBox="0 0 64 64" fill="none" stroke="currentColor" stroke-width="4" stroke-linecap="square" aria-hidden="true"><path d="M32 8C21 8 15 16 15 24C15 31 20 35 22 40H42C44 35 49 31 49 24C49 16 43 8 32 8ZM24 46H40M27 52H37"/></svg>Startups</li>
     </ul>
     <p class="inds-note">Not on the list? We build for every kind of business. <a href="#contact">Let’s talk.</a></p>
   </div>
@@ -665,20 +751,20 @@ blockquote footer{margin-top:18px;color:var(--muted);font-size:.95rem}
   <div class="cine">
     <div class="rec" aria-hidden="true"><i></i>Now showing</div>
     <div class="cine-screen">
-      <div class="scene"><div><span class="who">Client</span><p class="ask">“I just need a simple website.”</p></div><div><span class="who">MJ web designs</span><p class="reply">“You need a first impression. We’ll make it unforgettable.”</p></div></div>
-      <div class="scene"><div><span class="who">Client</span><p class="ask">“Will it work on my customers’ phones?”</p></div><div><span class="who">MJ web designs</span><p class="reply">“It starts on the phone. Everything else follows.”</p></div></div>
-      <div class="scene"><div><span class="who">Client</span><p class="ask">“What happens after the website goes live?”</p></div><div><span class="who">MJ web designs</span><p class="reply">“We stay. Launch day is only the opening scene.”</p></div></div>
-      <div class="scene"><div><span class="who">Client</span><p class="ask">“So where do we begin?”</p></div><div><span class="who">MJ web designs</span><p class="reply">“Right here. Tell us your story.”</p></div></div>
+      <div class="scene"><div><span class="who">Client</span><p class="ask">“I just need a simple website.”</p></div><div><span class="who">MJ Web Designs</span><p class="reply">“You need a first impression. We’ll make it unforgettable.”</p></div></div>
+      <div class="scene"><div><span class="who">Client</span><p class="ask">“Will it work on my customers’ phones?”</p></div><div><span class="who">MJ Web Designs</span><p class="reply">“It starts on the phone. Everything else follows.”</p></div></div>
+      <div class="scene"><div><span class="who">Client</span><p class="ask">“What happens after the website goes live?”</p></div><div><span class="who">MJ Web Designs</span><p class="reply">“We stay. Launch day is only the opening scene.”</p></div></div>
+      <div class="scene"><div><span class="who">Client</span><p class="ask">“So where do we begin?”</p></div><div><span class="who">MJ Web Designs</span><p class="reply">“Right here. Tell us your story.”</p></div></div>
     </div>
   </div>
 
   <div class="wrap why-wrap" id="why">
     <h2>Why choose us</h2>
     <div class="whyg">
-      <div class="why"><h3>Design and code, one team</h3><p>What we design is what we build, so nothing gets lost in between.</p></div>
-      <div class="why"><h3>Built for phones first</h3><p>Most visitors arrive on mobile, so every page starts small.</p></div>
-      <div class="why"><h3>Clear pricing and timelines</h3><p>You know the scope, cost and delivery date before we start.</p></div>
-      <div class="why"><h3>Support after launch</h3><p>We stay on to fix, update and improve your site as you grow.</p></div>
+      <div class="why"><h3>Design and code, one team</h3><p>Your design, content layout and website code are handled by one team—so nothing gets lost between planning and launch.</p></div>
+      <div class="why"><h3>Built for phones first</h3><p>Most customers search on their phones first, so every page is built for fast mobile loading, clear reading and easy contact.</p></div>
+      <div class="why"><h3>Clear pricing and timelines</h3><p>You receive a clear written scope, transparent pricing and agreed delivery dates before work begins.</p></div>
+      <div class="why"><h3>Support after launch</h3><p>We stay available after launch for updates, backups, security checks and new features as your business grows.</p></div>
     </div>
   </div>
 </section>
@@ -687,10 +773,10 @@ blockquote footer{margin-top:18px;color:var(--muted);font-size:.95rem}
   <div class="wrap">
     <h2>Our creative process</h2>
     <ol class="steps">
-      <li><h3>Discover</h3><p>We learn about your business, customers and goals.</p></li>
-      <li><h3>Design</h3><p>Wireframes and visuals for you to review and change.</p></li>
-      <li><h3>Develop</h3><p>We build, test and refine the site on every device.</p></li>
-      <li><h3>Launch</h3><p>We go live, then track results and keep improving.</p></li>
+      <li><h3>Discover</h3><p>We learn about your business, your customers and what you want your website or software to achieve.</p></li>
+      <li><h3>Design</h3><p>We plan clear page layouts and share interactive visual previews so you can review everything early.</p></li>
+      <li><h3>Develop</h3><p>We build fast, mobile-friendly pages and test every form, button and screen size carefully.</p></li>
+      <li><h3>Launch</h3><p>We launch on your domain, set up Google search indexing and analytics, and support you as you grow.</p></li>
     </ol>
   </div>
 </section>
@@ -724,35 +810,35 @@ blockquote footer{margin-top:18px;color:var(--muted);font-size:.95rem}
     <div>
       <details name="faq" open>
         <summary>How much does a website cost?</summary>
-        <p>The price depends on the number of pages and the features you need. Tell us about your business and we’ll send a clear quote before we start.</p>
+        <p>Pricing depends on project scope—whether you need a focused business website, a full e-commerce store or custom business software and automation. Share your requirements and we’ll provide a clear, itemised proposal before work begins.</p>
       </details>
       <details name="faq">
         <summary>How long does it take to build a website?</summary>
-        <p>Most business websites take a few weeks, depending on the size of the site and how quickly we receive your content.</p>
+        <p>Most business websites launch within two to four weeks, while online stores and custom business software follow a clear step-by-step schedule based on your features and content.</p>
       </details>
       <details name="faq">
         <summary>What do you need from me to get started?</summary>
-        <p>Your business name, logo, photos and the details you want on the site. If you don’t have these yet, we can help you create them.</p>
+        <p>Start with your business overview, services or product list, and any existing logo or photos. If you are launching a new venture from scratch, we can shape your brand identity, copy and visual assets together.</p>
       </details>
       <details name="faq">
         <summary>Will my website work on mobile phones?</summary>
-        <p>Yes. Every site we build is designed for phones first and tested on phones, tablets and computers.</p>
+        <p>Yes. Every website, online store and web app we build is designed for mobile phones first and tested across phones, tablets and computers for fast loading and easy use.</p>
       </details>
       <details name="faq">
         <summary>Can you build an online store?</summary>
-        <p>Yes. We build e-commerce websites where customers can browse your products and order online.</p>
+        <p>Yes. We build complete e-commerce stores with product catalogues, secure checkout and order management, alongside custom billing, inventory and WhatsApp automation systems for daily operations.</p>
       </details>
       <details name="faq">
         <summary>Do you help with hosting, domain and updates?</summary>
-        <p>Yes. We can set up your domain and hosting, and we stay on after launch to fix, update and improve your site.</p>
+        <p>Yes. We handle domain setup, SSL security and cloud deployment, and stay available post-launch for content updates, maintenance, performance optimisation and feature upgrades.</p>
       </details>
       <details name="faq">
         <summary>Can you design my logo and brand?</summary>
-        <p>Yes. We create your logo, colors and fonts so your website, social posts and print pieces all match.</p>
+        <p>Yes. We design cohesive brand identity systems—including logos, colour palettes, typography and social/print templates—so your business looks sharp and consistent across every channel.</p>
       </details>
       <details name="faq">
         <summary>How do I start a project?</summary>
-        <p>Call or message us on +91 98431 76704, or email info@mjwebdesign.in. Tell us what you need and we’ll reply with ideas and a quote.</p>
+        <p>Call or WhatsApp us on +91 98431 76704, email info@mjwebdesign.in, or send the project enquiry form below. We’ll review your goals and respond with practical recommendations and a clear proposal.</p>
       </details>
     </div>
   </div>
@@ -761,7 +847,7 @@ blockquote footer{margin-top:18px;color:var(--muted);font-size:.95rem}
 <section id="college" aria-labelledby="college-title">
   <div class="wrap">
     <h2 id="college-title">College Project Guidance in Dharmapuri</h2>
-    <p class="cp-lead">Looking for final-year project guidance in Dharmapuri or Tamil Nadu? Get practical mentoring for mini projects, website development, e-commerce, web applications, artificial intelligence (AI) and machine learning projects. Learn how to plan, build, document and present your own work with guidance from a working web developer.</p>
+    <p class="cp-lead">Looking for final-year project guidance in Dharmapuri or Tamil Nadu? Get practical mentoring for mini projects, website development, e-commerce, web applications, artificial intelligence (AI) and machine learning projects. Learn how to plan, build, test, document and present your own project with step-by-step guidance from working developers.</p>
     <div class="cs" tabindex="0" role="group" aria-roledescription="card stack" aria-label="College project types. Use the left and right arrow keys, or swipe, to change the card.">
       <article class="cs-card c-b" data-title="Final-year projects">
         <span class="cs-n" aria-hidden="true">01</span>
@@ -830,7 +916,7 @@ blockquote footer{margin-top:18px;color:var(--muted);font-size:.95rem}
     </div>
     <div class="cs-ctrl">
       <button class="cs-prev" type="button" aria-label="Previous card">&larr;</button>
-      <span class="cs-count" aria-hidden="true">1 / 7</span>
+      <span class="cs-count" aria-hidden="true">1 / 8</span>
       <button class="cs-next" type="button" aria-label="Next card">&rarr;</button>
     </div>
     <p class="cs-live" aria-live="polite"></p>
@@ -842,8 +928,8 @@ blockquote footer{margin-top:18px;color:var(--muted);font-size:.95rem}
   <div class="wrap">
     <div class="cta">
       <div>
-        <h2>Let us <em>talk.</em></h2>
-        <p>Tell us about your business and we’ll reply with ideas and a quote.</p>
+        <h2>Let’s <em>talk.</em></h2>
+        <p>Tell us about your business and what you want to build—we’ll reply with practical ideas and a clear quote.</p>
         <div class="direct">
           <a href="tel:+919843176704">
             <svg viewBox="0 0 24 24" fill="none" stroke="#000" stroke-width="2.4" stroke-linecap="square" aria-hidden="true"><path d="M5 3h4l2 5-2.5 1.5a11 11 0 0 0 6 6L16 13l5 2v4a2 2 0 0 1-2 2A16 16 0 0 1 3 5a2 2 0 0 1 2-2z"/></svg>
@@ -870,12 +956,13 @@ blockquote footer{margin-top:18px;color:var(--muted);font-size:.95rem}
         </label>
         <label>Service
           <select name="service">
-            <option>Website</option>
-            <option>E-commerce</option>
+            <option>Website design &amp; development</option>
+            <option>E-commerce store</option>
+            <option>Business software &amp; automation</option>
             <option>Brand identity</option>
-            <option>Creative</option>
+            <option>Creative design</option>
             <option>Brand film</option>
-            <option>Marketing</option>
+            <option>SEO &amp; digital marketing</option>
             <option>Something else</option>
           </select>
         </label>
@@ -890,8 +977,8 @@ blockquote footer{margin-top:18px;color:var(--muted);font-size:.95rem}
 
     <div class="cols">
       <div class="brand-col">
-        <div class="brand">MJ web designs</div>
-        <p class="blurb">More than just design. MJ WEB DESIGNS is a website design and digital services studio based in Dharmapuri, Tamil Nadu, creating business websites, e-commerce stores, brand identities and digital marketing experiences for businesses across the state.</p>
+        <div class="brand">MJ Web Designs</div>
+        <p class="blurb">More than just design. MJ Web Designs is a website design, software development and digital marketing company in Dharmapuri, Tamil Nadu—helping businesses build fast websites, online stores, practical software and strong visibility on Google.</p>
       </div>
       <nav aria-label="Services">
         <h3>Services</h3>
@@ -899,24 +986,24 @@ blockquote footer{margin-top:18px;color:var(--muted);font-size:.95rem}
       </nav>
       <nav aria-label="Company">
         <h3>Explore</h3>
-        <ul><li><a href="#work">Our work</a></li><li><a href="#why">Why choose us</a></li><li><a href="#process">Our process</a></li><li><a href="#reviews">Testimonials</a></li><li><a href="/about-us/">About us</a></li><li><a href="/insights/">Insights</a></li><li><a href="/website-design-company-tamil-nadu/">Serving Tamil Nadu</a></li><li><a href="/privacy-policy/">Privacy Policy</a></li><li><a href="/#contact">Contact</a></li></ul>
+        <ul><li><a href="#work">Our work</a></li><li><a href="#why">Why choose us</a></li><li><a href="#process">Our process</a></li><li><a href="#reviews">Testimonials</a></li><li><a href="/about-us/">About us</a></li><li><a href="/insights/">Insights</a></li><li><a href="/privacy-policy/">Privacy Policy</a></li><li><a href="/#contact">Contact</a></li></ul>
       </nav>
       <nav aria-label="Social">
-        <h3>Follow</h3>
-        <ul><li><a href="https://wa.me/919843176704" target="_blank" rel="noopener noreferrer">WhatsApp</a></li><li><a href="https://www.instagram.com/mjwebdesign.in/" target="_blank" rel="noopener noreferrer">Instagram</a></li><li><a href="https://www.facebook.com/people/MJ-Web-Designs/61589811743253/" target="_blank" rel="noopener noreferrer">Facebook</a></li><li><a href="#">LinkedIn</a></li></ul>
+        <h3>Connect</h3>
+        <ul><li><a href="https://wa.me/919843176704" target="_blank" rel="noopener noreferrer">WhatsApp</a></li><li><a href="https://www.instagram.com/mjwebdesign.in/" target="_blank" rel="noopener noreferrer">Instagram</a></li><li><a href="https://www.facebook.com/people/MJ-Web-Designs/61589811743253/" target="_blank" rel="noopener noreferrer">Facebook</a></li><li><a href="mailto:info@mjwebdesign.in">Email</a></li></ul>
       </nav>
     </div>
   </div>
 
   <div class="tick" aria-hidden="true"><div>
-    <span>Websites</span><i>*</i><span>E-commerce</span><i>*</i><span>Brand identity</span><i>*</i><span>Creative</span><i>*</i><span>Brand films</span><i>*</i><span>Marketing</span><i>*</i>
-    <span>Websites</span><i>*</i><span>E-commerce</span><i>*</i><span>Brand identity</span><i>*</i><span>Creative</span><i>*</i><span>Brand films</span><i>*</i><span>Marketing</span><i>*</i>
+    <span>Websites</span><i>*</i><span>E-commerce</span><i>*</i><span>Software &amp; Automation</span><i>*</i><span>Brand identity</span><i>*</i><span>Creative</span><i>*</i><span>Brand films</span><i>*</i><span>SEO &amp; Marketing</span><i>*</i>
+    <span>Websites</span><i>*</i><span>E-commerce</span><i>*</i><span>Software &amp; Automation</span><i>*</i><span>Brand identity</span><i>*</i><span>Creative</span><i>*</i><span>Brand films</span><i>*</i><span>SEO &amp; Marketing</span><i>*</i>
   </div></div>
 
 
   <div class="base">
     <div class="wrap">
-      <span>© 2026 MJ web designs. All rights reserved.</span>
+      <span>© 2026 MJ Web Designs. All rights reserved.</span>
       <a href="#top" onclick="window.scrollTo({top:0,behavior:'smooth'});return false">Back to top</a>
     </div>
   </div>
@@ -1266,7 +1353,9 @@ document.querySelectorAll('.shot').forEach(function (shot) {
   window.addEventListener('resize',schedule,{passive:true});sync();
 })();
 </script>
-<script src="/mj-hero-carousel.js" defer></script>
-<script type="module" src="/mj-hero-three.js?v=3"></script>
+<script src="/mj-hero-carousel.js?v=4" defer></script>
+<script src="/mj-hero-deck.js?v=1" defer></script>
+<script src="/mj-media.js?v=1" defer></script>
+<script type="module" src="/mj-showreel.js?v=1"></script>
 </body>
 </html>

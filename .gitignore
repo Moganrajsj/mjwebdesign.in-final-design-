@@ -8,3 +8,11 @@ dist/
 Thumbs.db
 .env
 .env.local
+
+# raw media originals (optimised copies live in public/media)
+media-src/**/*.png
+media-src/**/*.jpg
+media-src/**/*.jpeg
+media-src/**/*.mp4
+media-src/**/*.mov
+media-src/**/*.webm

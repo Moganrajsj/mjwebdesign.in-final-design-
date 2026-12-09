@@ -2,23 +2,23 @@
 <html lang="en">
 <head>
 <!-- Google Tag Manager -->
-<script async src="https://www.googletagmanager.com/gtm.js?id=GTM-5J2XM99H"></script>
 <script>
   window.dataLayer = window.dataLayer || [];
+  window.dataLayer.push({"gtm.start": Date.now(), event: "gtm.js"});
   function gtag(){dataLayer.push(arguments);}
-  gtag('js', new Date());
 </script>
+<script async src="https://www.googletagmanager.com/gtm.js?id=GTM-5J2XM99H"></script>
 <!-- End Google Tag Manager -->
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
-<meta name="description" content="Explore the live websites and digital products currently being developed by MJ Web Designs.">
+<meta name="description" content="Preview active websites and digital products currently in development at MJ Web Designs.">
 <meta name="robots" content="index, follow">
 <meta name="theme-color" content="#FFD60A">
 <link rel="canonical" href="https://www.mjwebdesign.in/in-development/">
 <meta property="og:type" content="website">
 <meta property="og:site_name" content="MJ Web Designs">
 <meta property="og:title" content="In Development | MJ Web Designs">
-<meta property="og:description" content="Explore the live websites and digital products currently being developed by MJ Web Designs.">
+<meta property="og:description" content="Preview active websites and digital products currently in development at MJ Web Designs.">
 <meta property="og:url" content="https://www.mjwebdesign.in/in-development/">
 <title>In Development | MJ Web Designs</title>
 <link rel="preconnect" href="https://fonts.googleapis.com">
@@ -40,7 +40,11 @@ button{font:inherit}
 .wrap{width:min(1180px,calc(100% - 48px));margin:auto}
 .mast{position:sticky;top:0;z-index:30;background:var(--yellow);border-bottom:3px solid var(--ink)}
 .mast-in{min-height:72px;display:flex;align-items:center;justify-content:space-between;gap:18px}
-.brand{font:800 1.05rem var(--display);letter-spacing:-.06em;text-decoration:none;white-space:nowrap}
+.brand{display:inline-flex;align-items:center;gap:10px;font:800 1.05rem var(--display);letter-spacing:-.05em;text-decoration:none;white-space:nowrap}
+.brand img{width:34px;height:34px;object-fit:contain;display:block;flex:none}
+.mast-nav{display:flex;align-items:center;gap:22px;font-weight:800;font-size:.9rem}
+.mast-nav a{text-decoration:none}
+.mast-nav a:hover{text-decoration:underline;text-decoration-thickness:3px;text-underline-offset:4px}
 .mast-actions{display:flex;align-items:center;gap:18px}
 .mast-note{font-size:.76rem;font-weight:800;letter-spacing:.1em;text-transform:uppercase}
 .button{display:inline-flex;align-items:center;justify-content:center;gap:10px;min-height:46px;padding:11px 18px;border:3px solid var(--ink);background:var(--blue);color:#fff;box-shadow:4px 4px 0 var(--ink);font:800 .86rem var(--body);text-decoration:none;cursor:pointer;transition:transform .15s,box-shadow .15s}
@@ -100,6 +104,7 @@ main{padding:76px 0 88px}
 footer{padding:24px 0;background:var(--yellow);border-top:3px solid var(--ink)}
 .foot-in{display:flex;justify-content:space-between;align-items:center;gap:16px;flex-wrap:wrap;font-size:.8rem;font-weight:800}
 .foot-in a{text-decoration-thickness:2px;text-underline-offset:4px}
+@media(max-width:860px){.mast-nav{display:none}}
 @media(max-width:760px){.section-head{align-items:flex-start;flex-direction:column}.preview-frame{height:70vh;min-height:520px}.mast-note{display:none}}
 @media(max-width:520px){.wrap{width:min(100% - 32px,1180px)}.mast-in{min-height:64px}.brand{font-size:.86rem}.mast-actions{gap:8px}.mast-actions .button{min-height:40px;padding:8px 11px;font-size:.72rem}.hero{padding-top:58px}.hero-bottom{align-items:flex-start}.preview-head{padding:14px}.preview-hint{width:100%}.preview-frame{height:68vh;min-height:490px}.browserbar{padding:0 9px}.browser-address{font-size:.62rem}.live-label{font-size:.58rem}.preview-caption{padding:18px}.caption-actions{width:100%}.caption-actions .button{flex:1}}
 @media(prefers-reduced-motion:reduce){html{scroll-behavior:auto}.button,.tab,.preview-loading{transition:none}.spinner{animation:none}}
@@ -108,9 +113,12 @@ footer{padding:24px 0;background:var(--yellow);border-top:3px solid var(--ink)}
 <body>
 <header class="mast">
   <div class="wrap mast-in">
-    <a class="brand" href="/">MJ WEB DESIGNS</a>
+    <a class="brand" href="/"><img src="/favicon-192x192.png" alt="" width="34" height="34" decoding="async"><span>MJ Web Designs</span></a>
+    <nav class="mast-nav" aria-label="Main navigation">
+      <a href="/#services">Services</a><a href="/#work">Work</a><a href="/insights/">Insights</a><a href="/about-us/">About</a>
+    </nav>
     <div class="mast-actions">
-      <span class="mast-note">Studio / Live project previews</span>
+      <span class="mast-note">Studio / Active builds</span>
       <a class="button dark" href="/#contact">Let’s talk <span aria-hidden="true">↗</span></a>
     </div>
   </div>
@@ -120,14 +128,14 @@ footer{padding:24px 0;background:var(--yellow);border-top:3px solid var(--ink)}
   <div class="wrap">
     <p class="eyebrow">MJ Web Designs / Behind the build</p>
     <h1>Explore what<br>we’re <span>building.</span></h1>
-    <p class="hero-copy">Step inside our current project. Explore the actual website right here and experience the work as it takes shape.</p>
+    <p class="hero-copy">Preview active client websites and web applications currently in development at MJ Web Designs. Explore live front-end previews right in your browser as they come together.</p>
     <div class="hero-bottom">
       <div class="hero-stats">
         <span class="stat"><b>01</b> / Design</span>
         <span class="stat"><b>02</b> / Develop</span>
         <span class="stat"><b>03</b> / Launch</span>
       </div>
-      <a class="button" href="#live-projects">Explore live projects <span aria-hidden="true">↓</span></a>
+      <a class="button" href="#live-projects">View active builds <span aria-hidden="true">↓</span></a>
     </div>
   </div>
 </section>
@@ -135,48 +143,48 @@ footer{padding:24px 0;background:var(--yellow);border-top:3px solid var(--ink)}
 <main id="live-projects">
   <div class="wrap">
     <div class="section-head">
-      <h2>Explore the builds</h2>
-      <p>Explore the Sai Saravana Turf website directly inside this page using the interactive live preview below.</p>
+      <h2>Active studio builds</h2>
+      <p>Test the interactive Sai Saravana Turf front-end release directly inside the live viewport below.</p>
     </div>
 
     <section class="preview-panel" aria-label="Live project website preview">
       <div class="preview-head">
         <strong style="font:800 .82rem var(--display);letter-spacing:-.02em">SAI SARAVANA TURF</strong>
-        <span class="preview-hint">Interactive website preview</span>
+        <span class="preview-hint">Interactive staging preview</span>
       </div>
       <div class="browserbar" id="preview-browserbar" aria-hidden="true" hidden>
         <span class="browser-dots"><i></i><i></i><i></i></span>
-        <span class="browser-address" id="preview-address">Sai Saravana Turf · Live website preview</span>
-        <span class="live-label">Website preview</span>
+        <span class="browser-address" id="preview-address">Sai Saravana Turf · Interactive front-end preview</span>
+        <span class="live-label">Staging build</span>
       </div>
       <div class="preview-frame" id="project-preview" hidden>
         <iframe
           id="project-iframe"
-          title="Sai Saravana Turf actual website preview"
+          title="Sai Saravana Turf interactive website preview"
           loading="lazy"
           allow="fullscreen; autoplay; clipboard-write; encrypted-media; payment"
           allowfullscreen></iframe>
-        <div class="preview-loading" id="preview-loading"><span class="spinner" aria-hidden="true"></span><span>Loading the website preview…</span></div>
+        <div class="preview-loading" id="preview-loading"><span class="spinner" aria-hidden="true"></span><span>Loading interactive preview…</span></div>
       </div>
       <div class="preview-caption">
         <div class="caption-copy">
-          <p class="caption-meta" id="project-meta">Sports &amp; recreation · Booking website</p>
+          <p class="caption-meta" id="project-meta">Sports &amp; recreation · Venue &amp; booking website</p>
           <h3 id="project-title">Sai Saravana Turf</h3>
-          <p id="project-description">Explore the actual Sai Saravana Turf website, including its grounds, facilities, visual experience and booking information.</p>
+          <p id="project-description">An interactive venue showcase and slot-booking experience built for Sai Saravana Turf—featuring turf specifications, facility highlights and streamlined booking flows.</p>
         </div>
         <div class="caption-actions">
-          <button class="button" id="explore-code" type="button" aria-expanded="false" aria-controls="project-preview">Explore Code <span aria-hidden="true">↘</span></button>
+          <button class="button" id="explore-code" type="button" aria-expanded="false" aria-controls="project-preview">Launch live preview <span aria-hidden="true">↘</span></button>
         </div>
       </div>
     </section>
-    <p class="preview-note"><strong>Sai Saravana Turf preview:</strong> This is the current interactive front-end build. Slot selection and payment confirmation are demo interactions only; they do not create a real booking or process a payment. </p>
+    <p class="preview-note"><strong>Staging preview note:</strong> This is an active front-end build shared for design and workflow review. Time-slot selection and checkout steps run in demo mode and do not create a live booking or process payments.</p>
 
   </div>
 </main>
 
 <section class="next">
   <div class="wrap next-in">
-    <div><h2>Have an idea worth <span>building?</span></h2><p>Tell us what you have in mind. We’ll help plan the experience and bring it to life.</p></div>
+    <div><h2>Have an idea worth <span>building?</span></h2><p>Share your project goals with our team—we will plan, design and build a fast, reliable website or application for your business.</p></div>
     <a class="button dark" href="/#contact">Start a project <span aria-hidden="true">↗</span></a>
   </div>
 </section>
@@ -218,7 +226,7 @@ footer{padding:24px 0;background:var(--yellow);border-top:3px solid var(--ink)}
     if (isOpen) {
       browserbar.hidden = false;
       preview.hidden = false;
-      button.innerHTML = 'Hide website <span aria-hidden="true">↑</span>';
+      button.innerHTML = 'Hide preview <span aria-hidden="true">↑</span>';
       if (!frame.getAttribute("src")) {
         setLoading();
         frame.src = "/in-development/previews/sai-saravana-turf/";
@@ -229,7 +237,7 @@ footer{padding:24px 0;background:var(--yellow);border-top:3px solid var(--ink)}
     } else {
       preview.hidden = true;
       browserbar.hidden = true;
-      button.innerHTML = 'Explore Code <span aria-hidden="true">↘</span>';
+      button.innerHTML = 'Launch live preview <span aria-hidden="true">↘</span>';
     }
   });
 })();
